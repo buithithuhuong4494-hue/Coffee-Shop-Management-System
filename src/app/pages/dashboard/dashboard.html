@@ -1,0 +1,566 @@
+<div class="dashboard-page">
+
+    <!-- HEADER -->
+    <div class="page-heading">
+
+        <div>
+
+            <span class="page-label">
+                DASHBOARD
+            </span>
+
+            <h1>
+                Tổng quan
+            </h1>
+
+            <p>
+                Theo dõi nhanh hoạt động kinh doanh của quán cà phê.
+            </p>
+
+        </div>
+
+
+        <div class="today-badge">
+
+            <span class="badge-dot"></span>
+
+            Tổng quan hoạt động
+
+        </div>
+
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-card" *ngIf="dangTai">
+        Đang tải dữ liệu...
+    </div>
+
+
+    <ng-container *ngIf="!dangTai && dashboard">
+
+        <!-- =========================
+         THỐNG KÊ CHÍNH
+    ========================== -->
+
+        <div class="stats-grid">
+
+            <!-- DOANH THU -->
+            <div class="stat-card primary-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon primary-icon">
+                        ₫
+                    </div>
+
+                    <span class="stat-label">
+                        Hôm nay
+                    </span>
+                </div>
+
+                <div class="stat-info">
+                    <span>Doanh thu hôm nay</span>
+
+                    <strong>
+                        {{ dashboard.doanhThuHomNay | number }} đ
+                    </strong>
+
+                    <small>
+                        Tổng doanh thu:
+                        {{ dashboard.tongDoanhThu | number }} đ
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- ĐƠN HÀNG -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        ☕
+                    </div>
+
+                    <span class="stat-label">
+                        Đơn hàng
+                    </span>
+                </div>
+
+                <div class="stat-info">
+                    <span>Đơn hàng hôm nay</span>
+
+                    <strong>
+                        {{ dashboard.donHangHomNay }}
+                    </strong>
+
+                    <small>
+                        Tổng {{ dashboard.tongDonHang }} đơn hàng
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- HÓA ĐƠN -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        ▤
+                    </div>
+
+                    <span class="stat-label">
+                        Thanh toán
+                    </span>
+                </div>
+
+                <div class="stat-info">
+                    <span>Tổng hóa đơn</span>
+
+                    <strong>
+                        {{ dashboard.tongHoaDon }}
+                    </strong>
+
+                    <small>
+                        Hóa đơn đã thanh toán
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- CHỜ THANH TOÁN -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon warning-icon">
+                        !
+                    </div>
+
+                    <span class="stat-label">
+                        Cần xử lý
+                    </span>
+                </div>
+
+                <div class="stat-info">
+                    <span>Chưa thanh toán</span>
+
+                    <strong>
+                        {{ dashboard.donHangChuaThanhToan }}
+                    </strong>
+
+                    <small>
+                        Đơn hàng đang chờ thanh toán
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+         CONTENT
+    ========================== -->
+
+        <div class="dashboard-main">
+
+            <!-- LEFT -->
+            <div class="dashboard-left">
+
+
+                <!-- DOANH THU -->
+                <section class="dashboard-card revenue-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h2>Tổng quan doanh thu</h2>
+
+                            <p>
+                                Doanh thu từ các hóa đơn đã thanh toán.
+                            </p>
+                        </div>
+
+                        <span class="success-badge">
+                            Đã thanh toán
+                        </span>
+
+                    </div>
+
+
+                    <div class="revenue-content">
+
+                        <div class="revenue-total">
+
+                            <span>
+                                Tổng doanh thu
+                            </span>
+
+                            <strong>
+                                {{ dashboard.tongDoanhThu | number }} đ
+                            </strong>
+
+                            <small>
+                                Tổng giá trị hóa đơn trong hệ thống
+                            </small>
+
+                        </div>
+
+
+                        <div class="revenue-today">
+
+                            <div class="revenue-today-icon">
+                                ₫
+                            </div>
+
+                            <div>
+                                <span>
+                                    Doanh thu hôm nay
+                                </span>
+
+                                <strong>
+                                    {{ dashboard.doanhThuHomNay | number }} đ
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROGRESS -->
+
+                    <div class="revenue-progress">
+
+                        <div class="progress-heading">
+
+                            <span>
+                                Tỷ lệ doanh thu hôm nay
+                            </span>
+
+                            <strong>
+                                {{
+                                dashboard.tongDoanhThu > 0
+                                ? (
+                                dashboard.doanhThuHomNay /
+                                dashboard.tongDoanhThu *
+                                100
+                                | number:'1.0-1'
+                                )
+                                : 0
+                                }}%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="progress-track">
+
+                            <div class="progress-fill" [style.width.%]="
+                  dashboard.tongDoanhThu > 0
+                    ? (dashboard.doanhThuHomNay /
+                       dashboard.tongDoanhThu) * 100
+                    : 0
+                ">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+     BIỂU ĐỒ 7 NGÀY
+========================== -->
+
+                <div class="chart-grid">
+
+                    <!-- DOANH THU 7 NGÀY -->
+                    <section class="dashboard-card chart-card">
+
+                        <div class="card-heading">
+
+                            <div>
+                                <h2>Doanh thu 7 ngày</h2>
+
+                                <p>
+                                    Doanh thu từ hóa đơn đã thanh toán.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-empty" *ngIf="doanhThuLonNhat === 0">
+                            Chưa có doanh thu trong 7 ngày gần nhất.
+                        </div>
+
+
+                        <div class="bar-chart" *ngIf="doanhThuLonNhat > 0">
+
+                            <div class="bar-item" *ngFor="let item of thongKe7Ngay">
+
+                                <div class="bar-value">
+                                    {{ item.doanhThu | number }}
+                                </div>
+
+
+                                <div class="bar-track">
+
+                                    <div class="bar-fill revenue-bar" [style.height.%]="
+                            layChieuCaoDoanhThu(
+                                item.doanhThu
+                            )
+                        ">
+                                    </div>
+
+                                </div>
+
+
+                                <div class="bar-label">
+                                    {{ dinhDangNgay(item.ngay) }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ĐƠN HÀNG 7 NGÀY -->
+                    <section class="dashboard-card chart-card">
+
+                        <div class="card-heading">
+
+                            <div>
+                                <h2>Đơn hàng 7 ngày</h2>
+
+                                <p>
+                                    Số lượng đơn được tạo mỗi ngày.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-empty" *ngIf="soDonHangLonNhat === 0">
+                            Chưa có đơn hàng trong 7 ngày gần nhất.
+                        </div>
+
+
+                        <div class="bar-chart" *ngIf="soDonHangLonNhat > 0">
+
+                            <div class="bar-item" *ngFor="let item of thongKe7Ngay">
+
+                                <div class="bar-value">
+                                    {{ item.soDonHang }}
+                                </div>
+
+
+                                <div class="bar-track">
+
+                                    <div class="bar-fill order-bar" [style.height.%]="
+                            layChieuCaoDonHang(
+                                item.soDonHang
+                            )
+                        ">
+                                    </div>
+
+                                </div>
+
+
+                                <div class="bar-label">
+                                    {{ dinhDangNgay(item.ngay) }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- QUẢN LÝ -->
+                <div class="management-grid">
+
+                    <div class="management-card">
+
+                        <div class="management-icon">
+                            NV
+                        </div>
+
+                        <div class="management-info">
+
+                            <span>Nhân viên</span>
+
+                            <strong>
+                                {{ dashboard.tongNhanVien }}
+                            </strong>
+
+                            <small>
+                                {{ dashboard.nhanVienDangLamViec }}
+                                đang làm việc
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="management-card">
+
+                        <div class="management-icon">
+                            ☕
+                        </div>
+
+                        <div class="management-info">
+
+                            <span>Thức uống</span>
+
+                            <strong>
+                                {{ dashboard.tongThucUong }}
+                            </strong>
+
+                            <small>
+                                {{ dashboard.thucUongDangBan }}
+                                đang bán
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="management-card">
+
+                        <div class="management-icon">
+                            ◇
+                        </div>
+
+                        <div class="management-info">
+
+                            <span>Nguyên liệu</span>
+
+                            <strong>
+                                {{ dashboard.tongNguyenLieu }}
+                            </strong>
+
+                            <small>
+                                Nguyên liệu đang quản lý
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+           RIGHT - RECENT INVOICES
+      ========================== -->
+
+            <section class="dashboard-card invoice-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h2>Hóa đơn gần đây</h2>
+
+                        <p>
+                            5 giao dịch mới nhất.
+                        </p>
+                    </div>
+
+                    <span class="invoice-count">
+                        {{ dashboard.hoaDonMoiNhat.length }}
+                    </span>
+
+                </div>
+
+
+                <div class="invoice-list" *ngIf="dashboard.hoaDonMoiNhat.length > 0">
+
+
+                    <div class="invoice-item" *ngFor="let hd of dashboard.hoaDonMoiNhat">
+
+
+                        <div class="invoice-main">
+
+                            <div class="invoice-icon">
+                                ₫
+                            </div>
+
+
+                            <div class="invoice-info">
+
+                                <strong>
+                                    Hóa đơn #{{ hd.id }}
+                                </strong>
+
+                                <span>
+                                    {{ hd.nhanVien?.maNhanVien || 'NV' }}
+                                    -
+                                    {{ hd.nhanVien?.hoTen || 'Nhân viên' }}
+                                </span>
+
+                                <small>
+                                    {{
+                                    hd.ngayGioThanhToan
+                                    | date:'dd/MM/yyyy HH:mm'
+                                    }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="invoice-money">
+
+                            <strong>
+                                {{ hd.tongTien | number }} đ
+                            </strong>
+
+                            <span>
+                                {{ hd.phuongThucThanhToan }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMPTY -->
+
+                <div class="empty-invoice" *ngIf="dashboard.hoaDonMoiNhat.length === 0">
+
+                    <div>▤</div>
+
+                    <strong>
+                        Chưa có hóa đơn
+                    </strong>
+
+                    <p>
+                        Hóa đơn mới sẽ hiển thị tại đây.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </ng-container>
+
+</div>

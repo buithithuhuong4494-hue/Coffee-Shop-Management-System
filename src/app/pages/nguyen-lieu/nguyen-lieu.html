@@ -1,0 +1,529 @@
+<div class="page-header">
+    <div>
+        <h1>Quản lý nguyên liệu</h1>
+
+        <p>
+            Quản lý nguyên liệu, đơn vị tính, số lượng tồn và trạng thái sử dụng.
+        </p>
+    </div>
+</div>
+
+
+<!-- =========================
+     THÊM NGUYÊN LIỆU
+========================= -->
+
+<section class="page-card">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">
+                NGUYÊN LIỆU MỚI
+            </span>
+
+            <h2>
+                Thêm nguyên liệu
+            </h2>
+
+            <p>
+                Nhập thông tin nguyên liệu mới vào hệ thống.
+            </p>
+        </div>
+
+    </div>
+
+    <form class="form-grid" (ngSubmit)="themNguyenLieu()">
+
+        <div class="form-group">
+
+            <label for="tenNguyenLieu">
+                Tên nguyên liệu
+            </label>
+
+            <input id="tenNguyenLieu" type="text" name="tenNguyenLieu" [(ngModel)]="nguyenLieuMoi.tenNguyenLieu"
+                placeholder="Ví dụ: Cà phê hạt" required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="donViTinh">
+                Đơn vị tính
+            </label>
+
+            <select id="donViTinh" name="donViTinh" [(ngModel)]="nguyenLieuMoi.donViTinh" required>
+
+                <option value="">
+                    -- Chọn đơn vị tính --
+                </option>
+
+                <option value="kg">
+                    kg
+                </option>
+
+                <option value="g">
+                    g
+                </option>
+
+                <option value="lít">
+                    lít
+                </option>
+
+                <option value="ml">
+                    ml
+                </option>
+
+                <option value="chai">
+                    chai
+                </option>
+
+                <option value="hộp">
+                    hộp
+                </option>
+
+                <option value="gói">
+                    gói
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="stock-note full-width">
+
+            <div class="stock-note-icon">
+                i
+            </div>
+
+            <div>
+                <strong>
+                    Số lượng tồn được cập nhật tự động
+                </strong>
+
+                <p>
+                    Tồn kho sẽ thay đổi khi lập phiếu nhập hoặc phiếu xuất nguyên liệu.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="form-actions full-width">
+
+            <button type="submit" class="btn-primary">
+                <span>＋</span>
+                Thêm nguyên liệu
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+<!-- =========================
+     SỬA NGUYÊN LIỆU
+========================= -->
+
+<section class="page-card edit-card" *ngIf="nguyenLieuDangSua">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                CHỈNH SỬA
+            </span>
+
+            <h2>
+                Sửa nguyên liệu
+            </h2>
+
+            <p>
+                Đang chỉnh sửa
+                <strong>
+                    {{ nguyenLieuDangSua.tenNguyenLieu }}
+                </strong>
+            </p>
+
+        </div>
+
+
+        <button type="button" class="close-edit-btn" title="Đóng" (click)="huySua()">
+            ×
+        </button>
+
+    </div>
+
+
+    <form class="form-grid" (ngSubmit)="capNhatNguyenLieu()">
+
+        <div class="form-group">
+
+            <label>
+                Tên nguyên liệu
+            </label>
+
+            <input type="text" name="tenNguyenLieuSua" [(ngModel)]="duLieuSua.tenNguyenLieu" required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Đơn vị tính
+            </label>
+
+            <select name="donViTinhSua" [(ngModel)]="duLieuSua.donViTinh" required>
+
+                <option value="kg">kg</option>
+                <option value="g">g</option>
+                <option value="lít">lít</option>
+                <option value="ml">ml</option>
+                <option value="chai">chai</option>
+                <option value="hộp">hộp</option>
+                <option value="gói">gói</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Trạng thái
+            </label>
+
+            <select name="trangThaiSua" [(ngModel)]="duLieuSua.trangThai">
+
+                <option [ngValue]="true">
+                    Đang sử dụng
+                </option>
+
+                <option [ngValue]="false">
+                    Ngừng sử dụng
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-actions full-width">
+
+            <button type="submit" class="btn-primary">
+                Cập nhật
+            </button>
+
+
+            <button type="button" class="btn-secondary" (click)="huySua()">
+                Hủy
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+<!-- =========================
+     DANH SÁCH NGUYÊN LIỆU
+========================= -->
+
+<section class="page-card">
+
+    <div class="section-heading list-heading">
+
+        <div>
+
+            <span class="section-label">
+                KHO NGUYÊN LIỆU
+            </span>
+
+            <h2>
+                Danh sách nguyên liệu
+            </h2>
+
+            <p>
+                Tìm kiếm và theo dõi số lượng tồn của nguyên liệu.
+            </p>
+
+        </div>
+
+
+        <div class="ingredient-count">
+            {{ danhSachNguyenLieu.length }} nguyên liệu
+        </div>
+
+    </div>
+
+    <div class="stock-warning" *ngIf="
+        soNguyenLieuSapHet > 0 ||
+        soNguyenLieuHetHang > 0
+    ">
+
+        <strong>
+            Cảnh báo tồn kho
+        </strong>
+
+        <span *ngIf="soNguyenLieuSapHet > 0">
+            {{ soNguyenLieuSapHet }}
+            nguyên liệu sắp hết
+        </span>
+
+        <span *ngIf="soNguyenLieuHetHang > 0">
+            {{ soNguyenLieuHetHang }}
+            nguyên liệu đã hết
+        </span>
+
+    </div>
+
+    <!-- TÌM KIẾM -->
+
+    <div class="loading-message" *ngIf="dangTaiDuLieu">
+        Đang tải danh sách nguyên liệu...
+    </div>
+
+
+    <div class="error-message" *ngIf="loiTaiDuLieu">
+        <span>
+            {{ loiTaiDuLieu }}
+        </span>
+
+        <button type="button" class="btn-secondary" (click)="loadNguyenLieu()">
+            Thử lại
+        </button>
+    </div>
+
+    <div class="search-actions">
+
+        <div class="search-box">
+
+            <span class="search-icon">
+                ⌕
+            </span>
+
+            <input type="text" [(ngModel)]="tuKhoaTimKiem" placeholder="Nhập tên nguyên liệu..."
+                (keyup.enter)="timKiemNguyenLieu()">
+
+        </div>
+
+
+        <button type="button" class="btn-primary" (click)="timKiemNguyenLieu()">
+            Tìm kiếm
+        </button>
+
+
+        <button type="button" class="btn-secondary" (click)="hienThiTatCa()">
+            Hiển thị tất cả
+        </button>
+
+    </div>
+
+
+    <div class="empty-message" *ngIf="
+        !dangTaiDuLieu &&
+        !loiTaiDuLieu &&
+        khongTimThayNguyenLieu
+    ">
+        Không tìm thấy nguyên liệu
+        "<strong>{{ tuKhoaDangTim }}</strong>".
+    </div>
+
+
+    <!-- =========================
+     BẢNG
+========================= -->
+
+    <div class="table-wrapper" *ngIf="
+        !dangTaiDuLieu &&
+        !loiTaiDuLieu &&
+        danhSachNguyenLieuHienThi.length > 0
+    ">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        ID
+                    </th>
+
+                    <th>
+                        Nguyên liệu
+                    </th>
+
+                    <th>
+                        Đơn vị tính
+                    </th>
+
+                    <th>
+                        Số lượng tồn
+                    </th>
+
+                    <th>
+                        Tình trạng kho
+                    </th>
+
+                    <th>
+                        Trạng thái
+                    </th>
+
+                    <th class="text-center">
+                        Thao tác
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr *ngFor="let nl of danhSachNguyenLieuHienThi">
+
+                    <td>
+
+                        <span class="ingredient-id">
+                            #{{ nl.id }}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="ingredient-info">
+
+                            <div class="ingredient-icon">
+                                ◈
+                            </div>
+
+                            <div class="ingredient-name">
+
+                                <strong>
+                                    {{ nl.tenNguyenLieu }}
+                                </strong>
+
+                                <span>
+                                    Nguyên liệu kho
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="unit-badge">
+                            {{ nl.donViTinh }}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="stock-info">
+
+                            <strong class="stock-value">
+                                {{ nl.soLuongTon | number }}
+                            </strong>
+
+                            <span class="stock-unit">
+                                {{ nl.donViTinh }}
+                            </span>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="stock-status" [ngClass]="{
+                            'stock-status-ok':
+                                !laSapHet(nl) && !laHetHang(nl),
+
+                            'stock-status-low':
+                                laSapHet(nl),
+
+                            'stock-status-out':
+                                laHetHang(nl)
+                        }">
+                            {{ layTinhTrangKho(nl) }}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="badge" [ngClass]="
+                            nl.trangThai
+                                ? 'badge-success'
+                                : 'badge-danger'
+                        ">
+
+                            <span class="badge-dot">
+                            </span>
+
+                            {{
+                            nl.trangThai
+                            ? 'Đang sử dụng'
+                            : 'Ngừng sử dụng'
+                            }}
+
+                        </span>
+
+                    </td>
+
+
+                    <td class="text-center">
+
+                        <button type="button" class="btn-outline btn-sm" (click)="chonSua(nl)">
+                            Sửa
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- CHƯA CÓ DỮ LIỆU -->
+
+    <div class="no-data" *ngIf="khongCoDuLieuNguyenLieu">
+
+        <div class="no-data-icon">
+            ◈
+        </div>
+
+        <strong>
+            Chưa có nguyên liệu nào
+        </strong>
+
+        <p>
+            Hãy thêm nguyên liệu đầu tiên vào hệ thống.
+        </p>
+
+    </div>
+
+</section>

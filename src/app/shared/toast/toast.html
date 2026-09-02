@@ -1,0 +1,43 @@
+<div
+  class="toast-container"
+  *ngIf="toastService.toast$ | async as toast"
+>
+  <div
+    class="toast"
+    [class.toast-success]="toast.type === 'success'"
+    [class.toast-error]="toast.type === 'error'"
+    [class.toast-warning]="toast.type === 'warning'"
+    [class.toast-info]="toast.type === 'info'"
+  >
+
+    <div class="toast-content">
+
+      <strong>
+        {{
+          toast.type === 'success'
+            ? 'Thành công'
+            : toast.type === 'error'
+              ? 'Có lỗi xảy ra'
+              : toast.type === 'warning'
+                ? 'Cảnh báo'
+                : 'Thông báo'
+        }}
+      </strong>
+
+      <span>
+        {{ toast.message }}
+      </span>
+
+    </div>
+
+    <button
+      type="button"
+      class="toast-close"
+      (click)="toastService.close()"
+      aria-label="Đóng thông báo"
+    >
+      ×
+    </button>
+
+  </div>
+</div>

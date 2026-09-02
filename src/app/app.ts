@@ -1,12 +1,65 @@
+import { CommonModule } from '@angular/common';
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import {
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet
+} from '@angular/router';
+import { filter } from 'rxjs/operators';
+
+import { AuthService } from './core/services/auth.service';
+import { ToastComponent } from './shared/toast/toast';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  standalone: true,
+  imports: [
+  CommonModule,
+  RouterOutlet,
+  RouterLink,
+  RouterLinkActive,
+  ToastComponent
+],
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('Coffee-Shop-Management-System-Web');
+
+  protected readonly title = signal(
+    'Coffee-Shop-Management-System-Web'
+  );
+
+  laTrangDangNhap: boolean = false;
+
+  constructor(
+    private router: Router,
+    public authService: AuthService
+  ) {
+    this.capNhatTrangHienTai(this.router.url);
+
+    this.router.events
+      .pipe(
+        filter(event => event instanceof NavigationEnd)
+      )
+      .subscribe((event) => {
+        const navigationEnd = event as NavigationEnd;
+
+        this.capNhatTrangHienTai(
+          navigationEnd.urlAfterRedirects
+        );
+      });
+  }
+
+  private capNhatTrangHienTai(url: string): void {
+    this.laTrangDangNhap =
+      url === '/login' ||
+      url.startsWith('/login?');
+  }
+
+  dangXuat(): void {
+    this.authService.dangXuat();
+    this.router.navigate(['/login']);
+  }
 }

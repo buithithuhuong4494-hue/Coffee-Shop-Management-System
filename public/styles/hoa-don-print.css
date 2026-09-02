@@ -1,0 +1,417 @@
+@page {
+    size: 80mm auto;
+    margin: 0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+
+    background: #eeeeee;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    padding: 24px 0 40px;
+}
+
+.receipt {
+    width: 80mm;
+
+    margin: 0 auto;
+    padding: 8mm 5mm;
+
+    background: #ffffff;
+    color: #111111;
+
+    box-shadow:
+        0 2px 14px rgba(0, 0, 0, 0.16);
+}
+
+.print-actions {
+    width: 80mm;
+
+    margin: 16px auto 0;
+
+    text-align: center;
+}
+
+.print-actions button {
+    padding: 10px 20px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #2f7d32;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.print-actions button:hover {
+    background: #1f5e24;
+}
+
+/* ==============================
+   TÊN QUÁN
+============================== */
+
+.receipt-brand {
+    margin-bottom: 8px;
+
+    text-align: center;
+}
+
+.receipt-brand h1 {
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+}
+
+.receipt-brand p {
+    margin: 2px 0 0;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   HÓA ĐƠN
+============================== */
+
+.invoice-detail {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    box-shadow: none;
+}
+
+.invoice-detail-actions {
+    display: none;
+}
+
+
+/* ==============================
+   TIÊU ĐỀ HÓA ĐƠN
+============================== */
+
+.invoice-detail-header {
+    margin-bottom: 6px;
+
+    text-align: center;
+}
+
+.invoice-label {
+    display: none;
+}
+
+.invoice-detail-header h2 {
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/* ==============================
+   THÔNG TIN HÓA ĐƠN
+============================== */
+
+.invoice-info-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 5px 8px;
+
+    margin: 7px 0 8px;
+    padding: 7px 0;
+
+    border-top: 1px dashed #444444;
+    border-bottom: 1px dashed #444444;
+}
+
+.invoice-info-item {
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+}
+
+.invoice-info-item span {
+    display: block;
+
+    margin-bottom: 1px;
+
+    font-size: 8px;
+    font-weight: 400;
+}
+
+.invoice-info-item strong {
+    display: block;
+
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 12px;
+}
+
+
+/* ==============================
+   DANH SÁCH THỨC UỐNG
+============================== */
+
+.invoice-products {
+    width: 100%;
+}
+
+.invoice-products h3 {
+    margin: 0 0 5px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.table-wrapper {
+    width: 100%;
+
+    overflow: visible;
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th {
+    padding: 4px 1px;
+
+    border-top: 1px solid #333333;
+    border-bottom: 1px solid #333333;
+
+    font-size: 6.5px;
+    font-weight: 700;
+
+    text-align: left;
+    text-transform: uppercase;
+
+    white-space: normal;
+}
+
+td {
+    padding: 4px 1px;
+
+    border-bottom: 1px dotted #aaaaaa;
+
+    font-size: 8px;
+
+    vertical-align: top;
+    white-space: normal;
+}
+
+
+/* ==============================
+   ĐỘ RỘNG CỘT
+============================== */
+
+th:nth-child(1),
+td:nth-child(1) {
+    width: 34%;
+}
+
+th:nth-child(2),
+td:nth-child(2) {
+    width: 9%;
+
+    text-align: center;
+}
+
+th:nth-child(3),
+td:nth-child(3) {
+    width: 11%;
+
+    text-align: center;
+}
+
+th:nth-child(4),
+td:nth-child(4) {
+    width: 21%;
+
+    text-align: right;
+}
+
+th:nth-child(5),
+td:nth-child(5) {
+    width: 25%;
+
+    text-align: right;
+}
+
+
+/* ==============================
+   TÊN THỨC UỐNG
+============================== */
+
+.product-name {
+    display: block;
+}
+
+.product-icon {
+    display: none;
+}
+
+.product-name strong {
+    font-size: 8px;
+    font-weight: 600;
+}
+
+
+/* ==============================
+   SIZE
+============================== */
+
+.size-badge {
+    display: inline;
+
+    min-width: 0;
+    height: auto;
+
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: #111111;
+
+    font-size: 8px;
+    font-weight: 600;
+}
+
+
+/* ==============================
+   TIỀN
+============================== */
+
+.money {
+    color: #111111;
+
+    font-weight: 700;
+}
+
+
+/* ==============================
+   TỔNG TIỀN
+============================== */
+
+.invoice-total {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin-top: 7px;
+    padding-top: 7px;
+
+    border-top: 1px dashed #333333;
+}
+
+.invoice-total span {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.invoice-total strong {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+
+/* ==============================
+   CUỐI HÓA ĐƠN
+============================== */
+
+.receipt-footer {
+    margin-top: 12px;
+    padding-top: 8px;
+
+    border-top: 1px dashed #444444;
+
+    text-align: center;
+
+    font-size: 8px;
+    line-height: 12px;
+}
+
+.receipt-footer .shop-name {
+    margin-bottom: 3px;
+
+    font-weight: 700;
+}
+
+.receipt-footer .thanks {
+    margin-top: 8px;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   KHI IN
+============================== */
+
+@media print {
+
+    html,
+    body {
+        width: 100%;
+
+        margin: 0;
+        padding: 0;
+
+        background: #ffffff;
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .receipt {
+        width: 80mm;
+
+        margin: 0;
+        padding: 5mm;
+
+        box-shadow: none;
+    }
+
+    .print-actions {
+        display: none !important;
+    }
+}

@@ -1,0 +1,71 @@
+import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
+
+export type ToastType =
+  | 'success'
+  | 'error'
+  | 'warning'
+  | 'info';
+
+export interface ToastMessage {
+  message: string;
+  type: ToastType;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ToastService {
+
+  private toastSubject =
+    new BehaviorSubject<ToastMessage | null>(null);
+
+  toast$ = this.toastSubject.asObservable();
+
+  private timer: ReturnType<typeof setTimeout> | null = null;
+
+  success(message: string): void {
+    this.show(message, 'success');
+  }
+
+  error(message: string): void {
+    this.show(message, 'error');
+  }
+
+  warning(message: string): void {
+    this.show(message, 'warning');
+  }
+
+  info(message: string): void {
+    this.show(message, 'info');
+  }
+
+  show(
+    message: string,
+    type: ToastType
+  ): void {
+
+    if (this.timer) {
+      clearTimeout(this.timer);
+    }
+
+    this.toastSubject.next({
+      message,
+      type
+    });
+
+    this.timer = setTimeout(() => {
+      this.close();
+    }, 3000);
+  }
+
+  close(): void {
+
+    this.toastSubject.next(null);
+
+    if (this.timer) {
+      clearTimeout(this.timer);
+      this.timer = null;
+    }
+  }
+}

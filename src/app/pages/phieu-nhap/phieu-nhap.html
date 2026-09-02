@@ -1,0 +1,657 @@
+<div class="page-header">
+
+  <div>
+
+    <h1>
+      Quản lý phiếu nhập
+    </h1>
+
+    <p>
+      Tạo phiếu nhập nguyên liệu và theo dõi lịch sử nhập kho.
+    </p>
+
+  </div>
+
+</div>
+
+
+<div class="receipt-layout">
+
+  <div class="receipt-left">
+
+    <section class="page-card">
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="section-label">
+            THÔNG TIN CHUNG
+          </span>
+
+          <h2>
+            Thông tin phiếu nhập
+          </h2>
+
+          <p>
+            Chọn nhân viên thực hiện và nhập ghi chú nếu cần.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <div class="form-group">
+
+          <label>
+            Nhân viên thực hiện
+          </label>
+
+          <select [(ngModel)]="nhanVienId">
+
+            <option [ngValue]="0">
+              -- Chọn nhân viên --
+            </option>
+
+            <option *ngFor="let nv of danhSachNhanVienDangLamViec" [ngValue]="nv.id">
+              {{ nv.maNhanVien }} - {{ nv.hoTen }}
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Ghi chú
+          </label>
+
+          <input type="text" [(ngModel)]="ghiChu" placeholder="Ví dụ: Nhập hàng đầu tuần">
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="page-card">
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="section-label">
+            CHI TIẾT NHẬP KHO
+          </span>
+
+          <h2>
+            Thêm nguyên liệu
+          </h2>
+
+          <p>
+            Chọn nguyên liệu, nhập số lượng và đơn giá nhập.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <div class="form-group full-width">
+
+          <label>
+            Nguyên liệu
+          </label>
+
+          <select [(ngModel)]="chiTietMoi.nguyenLieuId">
+
+            <option [ngValue]="0">
+              -- Chọn nguyên liệu --
+            </option>
+
+            <option *ngFor="let nl of danhSachNguyenLieu" [ngValue]="nl.id">
+              {{ nl.tenNguyenLieu }} - {{ nl.donViTinh }}
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Số lượng
+          </label>
+
+          <input type="number" [(ngModel)]="chiTietMoi.soLuong" min="0" placeholder="0">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Đơn giá
+          </label>
+
+          <div class="money-input">
+
+            <input type="number" [(ngModel)]="chiTietMoi.donGia" min="0" placeholder="0">
+
+            <span>
+              đ
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="form-actions">
+
+        <button type="button" class="btn-primary" (click)="themChiTiet()">
+
+          <span>
+            ＋
+          </span>
+
+          Thêm vào phiếu
+
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <aside class="receipt-right">
+
+    <section class="page-card summary-card">
+
+      <div class="summary-header">
+
+        <div>
+
+          <span class="section-label">
+            PHIẾU ĐANG TẠO
+          </span>
+
+          <h2>
+            Chi tiết phiếu nhập
+          </h2>
+
+          <p>
+            {{ danhSachChiTiet.length }} nguyên liệu
+          </p>
+
+        </div>
+
+        <div class="summary-icon">
+          ↓
+        </div>
+
+      </div>
+
+
+      <div class="detail-empty" *ngIf="danhSachChiTiet.length === 0">
+
+        <div class="detail-empty-icon">
+          ◈
+        </div>
+
+        <strong>
+          Phiếu nhập đang trống
+        </strong>
+
+        <p>
+          Thêm nguyên liệu để bắt đầu tạo phiếu nhập.
+        </p>
+
+      </div>
+
+
+      <div class="detail-list" *ngIf="danhSachChiTiet.length > 0">
+
+        <div class="detail-item" *ngFor="let ct of danhSachChiTiet; let i = index">
+
+          <div class="detail-item-main">
+
+            <div class="detail-icon">
+              ◈
+            </div>
+
+            <div class="detail-content">
+
+              <strong>
+                {{ layTenNguyenLieu(ct.nguyenLieuId) }}
+              </strong>
+
+              <p>
+                {{ ct.soLuong | number }}
+                ×
+                {{ ct.donGia | number }}
+                đ
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="detail-item-right">
+
+            <strong class="detail-price">
+              {{ tinhThanhTien(ct) | number }} đ
+            </strong>
+
+            <button type="button" class="remove-btn" title="Xóa nguyên liệu" (click)="xoaChiTiet(i)">
+              ×
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="summary-total">
+
+          <span>
+            Tổng tiền
+          </span>
+
+          <strong>
+            {{ tongTien | number }} đ
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <button type="button" class="btn-primary create-receipt-btn" (click)="taoPhieuNhap()" [disabled]="
+        nhanVienId === 0 ||
+        danhSachChiTiet.length === 0
+      ">
+        Tạo phiếu nhập
+      </button>
+
+    </section>
+
+  </aside>
+
+</div>
+
+<section class="page-card">
+
+  <div class="section-heading list-heading">
+
+    <div>
+
+      <span class="section-label">
+        LỊCH SỬ NHẬP KHO
+      </span>
+
+      <h2>
+        Danh sách phiếu nhập
+      </h2>
+
+      <p>
+        Theo dõi các phiếu nhập đã được tạo trong hệ thống.
+      </p>
+
+    </div>
+
+    <div class="detail-modal-overlay" *ngIf="phieuNhapDangXem" (click)="dongChiTietPhieuNhap()">
+
+      <div class="detail-modal" (click)="$event.stopPropagation()">
+
+        <div class="detail-modal-header">
+
+          <div>
+            <span class="section-label">
+              CHI TIẾT PHIẾU
+            </span>
+
+            <h2>
+              Phiếu nhập #{{ phieuNhapDangXem.id }}
+            </h2>
+
+            <p>
+              {{ phieuNhapDangXem.ngayNhap | date:'dd/MM/yyyy HH:mm' }}
+            </p>
+          </div>
+
+          <button type="button" class="modal-close-btn" (click)="dongChiTietPhieuNhap()">
+            ×
+          </button>
+
+        </div>
+
+
+        <div class="detail-info-grid">
+
+          <div class="detail-info-item">
+            <span>Nhân viên</span>
+
+            <strong>
+              {{ phieuNhapDangXem.nhanVien?.maNhanVien }}
+              -
+              {{ phieuNhapDangXem.nhanVien?.hoTen }}
+            </strong>
+          </div>
+
+
+          <div class="detail-info-item">
+            <span>Tổng tiền</span>
+
+            <strong class="detail-total-value">
+              {{ phieuNhapDangXem.tongTien | number:'1.0-0' }} đ
+            </strong>
+          </div>
+
+
+          <div class="detail-info-item detail-info-full">
+            <span>Ghi chú</span>
+
+            <strong>
+              {{ phieuNhapDangXem.ghiChu || 'Không có ghi chú' }}
+            </strong>
+          </div>
+
+        </div>
+
+
+        <div class="detail-table-wrapper">
+
+          <table class="detail-table">
+
+            <thead>
+              <tr>
+                <th>Nguyên liệu</th>
+                <th>Đơn vị</th>
+                <th>Số lượng</th>
+                <th>Đơn giá</th>
+                <th>Thành tiền</th>
+              </tr>
+            </thead>
+
+
+            <tbody>
+
+              <tr *ngFor="
+              let ct of phieuNhapDangXem.chiTietPhieuNhaps
+            ">
+
+                <td>
+                  <strong>
+                    {{ ct.nguyenLieu?.tenNguyenLieu }}
+                  </strong>
+                </td>
+
+                <td>
+                  {{ ct.nguyenLieu?.donViTinh }}
+                </td>
+
+                <td>
+                  {{ ct.soLuong | number:'1.0-2' }}
+                </td>
+
+                <td>
+                  {{ ct.donGia | number:'1.0-0' }} đ
+                </td>
+
+                <td class="detail-money">
+                  {{ ct.thanhTien | number:'1.0-0' }} đ
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+        <div class="detail-modal-footer">
+
+          <div>
+            <span>Tổng giá trị phiếu</span>
+
+            <strong>
+              {{ phieuNhapDangXem.tongTien | number:'1.0-0' }} đ
+            </strong>
+          </div>
+
+          <button type="button" class="btn-close-detail" (click)="dongChiTietPhieuNhap()">
+            Đóng
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="receipt-count">
+      {{ danhSachPhieuNhapDaLoc.length }} phiếu
+    </div>
+
+  </div>
+
+
+  <div class="receipt-filter">
+
+    <div class="filter-group filter-search">
+
+      <label>
+        Tìm kiếm
+      </label>
+
+      <input type="text" [(ngModel)]="tuKhoaPhieuNhap" placeholder="Mã phiếu, mã hoặc tên nhân viên...">
+
+    </div>
+
+
+    <div class="filter-group">
+
+      <label>
+        Nhân viên
+      </label>
+
+      <select [(ngModel)]="nhanVienLocId">
+
+        <option [ngValue]="0">
+          Tất cả nhân viên
+        </option>
+
+        <option *ngFor="let nv of danhSachNhanVien" [ngValue]="nv.id">
+          {{ nv.maNhanVien }} - {{ nv.hoTen }}
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <div class="filter-group">
+
+      <label>
+        Ngày nhập
+      </label>
+
+      <input type="date" [(ngModel)]="ngayNhapLoc">
+
+    </div>
+
+  </div>
+
+  <div class="loading-message" *ngIf="dangTaiPhieuNhap">
+    Đang tải danh sách phiếu nhập...
+  </div>
+
+
+  <div class="error-message" *ngIf="loiTaiPhieuNhap">
+    <span>
+      {{ loiTaiPhieuNhap }}
+    </span>
+
+    <button type="button" class="btn-secondary" (click)="loadPhieuNhap()">
+      Thử lại
+    </button>
+  </div>
+
+  <div class="table-wrapper" *ngIf="
+    !dangTaiPhieuNhap &&
+    !loiTaiPhieuNhap &&
+    danhSachPhieuNhapDaLoc.length > 0
+  ">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+          <th>Nhân viên</th>
+          <th>Ngày nhập</th>
+          <th>Tổng tiền</th>
+          <th>Ghi chú</th>
+          <th>Thao tác</th>
+
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+        <tr *ngFor="let pn of danhSachPhieuNhapDaLoc">
+
+          <td>
+
+            <span class="receipt-id">
+              #{{ pn.id }}
+            </span>
+
+          </td>
+
+
+          <td>
+
+            <div class="employee-info">
+
+              <div class="employee-avatar">
+                NV
+              </div>
+
+
+              <div class="employee-name">
+
+                <strong>
+                  {{ pn.nhanVien?.hoTen }}
+                </strong>
+
+                <span>
+                  {{ pn.nhanVien?.maNhanVien }}
+                </span>
+
+              </div>
+
+            </div>
+
+          </td>
+
+
+          <td>
+
+            <span class="date-value">
+
+              {{
+              pn.ngayNhap
+              | date:'dd/MM/yyyy HH:mm'
+              }}
+
+            </span>
+
+          </td>
+
+
+          <td>
+
+            <strong class="money">
+              {{ pn.tongTien | number }} đ
+            </strong>
+
+          </td>
+
+
+          <td>
+            <span class="note-value" [class.no-note]="!pn.ghiChu">
+              {{ pn.ghiChu || 'Không có' }}
+            </span>
+          </td>
+
+          <td>
+            <button type="button" class="btn-detail" (click)="xemChiTietPhieuNhap(pn)">
+              Xem chi tiết
+            </button>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+
+  <div class="no-data" *ngIf="khongCoPhieuNhap">
+
+    <div class="no-data-icon">
+      ↓
+    </div>
+
+    <strong>
+      Chưa có phiếu nhập nào
+    </strong>
+
+    <p>
+      Hãy tạo phiếu nhập đầu tiên cho hệ thống.
+    </p>
+
+  </div>
+
+
+  <div class="no-data" *ngIf="khongCoKetQuaPhieuNhap">
+
+    <div class="no-data-icon">
+      ⌕
+    </div>
+
+    <strong>
+      Không tìm thấy phiếu nhập
+    </strong>
+
+    <p>
+      Thử thay đổi điều kiện tìm kiếm hoặc bộ lọc.
+    </p>
+
+  </div>
+
+</section>

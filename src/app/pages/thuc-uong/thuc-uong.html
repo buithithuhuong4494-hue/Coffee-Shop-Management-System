@@ -1,0 +1,350 @@
+<div class="page-header">
+    <div>
+        <h1>Quản lý thức uống</h1>
+        <p>Quản lý danh sách thức uống, giá bán theo size và trạng thái kinh doanh.</p>
+    </div>
+</div>
+
+<!-- =========================
+     THÊM THỨC UỐNG
+========================= -->
+<section class="page-card" *ngIf="authService.laQuanLy()">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">THỨC UỐNG MỚI</span>
+            <h2>Thêm thức uống</h2>
+            <p>Nhập thông tin thức uống mới vào hệ thống.</p>
+        </div>
+    </div>
+
+    <form class="form-grid" (ngSubmit)="themThucUong()">
+
+        <div class="form-group">
+            <label for="tenThucUong">
+                Tên thức uống
+            </label>
+
+            <input id="tenThucUong" type="text" name="tenThucUong" [(ngModel)]="thucUongMoi.tenThucUong"
+                placeholder="Ví dụ: Cà phê sữa" required>
+        </div>
+
+        <div class="form-group">
+            <label for="danhMucThucUongId">
+                Danh mục
+            </label>
+
+            <select id="danhMucThucUongId" name="danhMucThucUongId" [(ngModel)]="thucUongMoi.danhMucThucUongId"
+                required>
+
+                <option [ngValue]="0">
+                    -- Chọn danh mục --
+                </option>
+
+                <option *ngFor="let dm of danhSachDanhMuc" [ngValue]="dm.id">
+
+                    {{ dm.tenDanhMuc }}
+
+                </option>
+
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="giaSizeM">
+                Giá size M
+            </label>
+
+            <div class="price-input">
+                <input id="giaSizeM" type="number" name="giaSizeM" [(ngModel)]="thucUongMoi.giaSizeM" min="0"
+                    placeholder="0" required>
+
+                <span>đ</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="giaSizeL">
+                Giá size L
+            </label>
+
+            <div class="price-input">
+                <input id="giaSizeL" type="number" name="giaSizeL" [(ngModel)]="thucUongMoi.giaSizeL" min="0"
+                    placeholder="0" required>
+
+                <span>đ</span>
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="hinhAnh">
+                Hình ảnh
+            </label>
+
+            <input id="hinhAnh" type="text" name="hinhAnh" [(ngModel)]="thucUongMoi.hinhAnh"
+                placeholder="Ví dụ: /images/thuc-uong/ca-phe-sua.jpg">
+
+            <small class="form-hint">
+                Nhập đường dẫn ảnh trong thư mục public của Angular.
+            </small>
+        </div>
+
+        <div class="form-actions full-width">
+            <button type="submit" class="btn-primary">
+
+                <span>＋</span>
+                Thêm thức uống
+
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+
+<!-- =========================
+     SỬA THỨC UỐNG
+========================= -->
+<section class="page-card edit-card" *ngIf="thucUongDangSua && authService.laQuanLy()">
+    <div class="section-heading">
+        <div>
+            <span class="section-label">CHỈNH SỬA</span>
+
+            <h2>Sửa thức uống</h2>
+
+            <p>
+                Đang chỉnh sửa
+                <strong>{{ thucUongDangSua.tenThucUong }}</strong>
+            </p>
+        </div>
+
+        <button type="button" class="close-edit-btn" (click)="huySua()" title="Đóng">
+            ×
+        </button>
+    </div>
+
+    <form class="form-grid" (ngSubmit)="capNhatThucUong()">
+        <div class="form-group">
+            <label>Tên thức uống</label>
+
+            <input type="text" name="tenThucUongSua" [(ngModel)]="duLieuSua.tenThucUong" required>
+        </div>
+
+        <div class="form-group">
+            <label>Danh mục</label>
+
+            <select name="danhMucSua" [(ngModel)]="duLieuSua.danhMucThucUongId" required>
+                <option *ngFor="let dm of danhSachDanhMuc" [ngValue]="dm.id">
+                    {{ dm.tenDanhMuc }}
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Giá size M</label>
+
+            <div class="price-input">
+                <input type="number" name="giaSizeMSua" [(ngModel)]="duLieuSua.giaSizeM" min="0" required>
+                <span>đ</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Giá size L</label>
+
+            <div class="price-input">
+                <input type="number" name="giaSizeLSua" [(ngModel)]="duLieuSua.giaSizeL" min="0" required>
+                <span>đ</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Hình ảnh</label>
+
+            <input type="text" name="hinhAnhSua" [(ngModel)]="duLieuSua.hinhAnh" placeholder="/images/thuc-uong/...">
+        </div>
+
+        <div class="form-group">
+            <label>Trạng thái</label>
+
+            <select name="trangThaiSua" [(ngModel)]="duLieuSua.trangThai">
+                <option [ngValue]="true">
+                    Đang bán
+                </option>
+
+                <option [ngValue]="false">
+                    Ngừng bán
+                </option>
+            </select>
+        </div>
+
+        <div class="form-actions full-width">
+            <button type="submit" class="btn-primary">
+                Cập nhật
+            </button>
+
+            <button type="button" class="btn-secondary" (click)="huySua()">
+                Hủy
+            </button>
+        </div>
+    </form>
+</section>
+
+<div class="category-filter">
+
+    <button type="button" class="category-filter-btn" [class.active]="danhMucDangChon === 0" (click)="chonDanhMuc(0)">
+        Tất cả
+    </button>
+
+    <button type="button" class="category-filter-btn" *ngFor="let dm of danhSachDanhMuc"
+        [class.active]="danhMucDangChon === dm.id" (click)="chonDanhMuc(dm.id)">
+        {{ dm.tenDanhMuc }}
+    </button>
+
+</div>
+
+<!-- =========================
+     DANH SÁCH THỨC UỐNG
+========================= -->
+<section class="page-card">
+    <div class="section-heading list-heading">
+        <div>
+            <span class="section-label">DANH SÁCH</span>
+
+            <h2>Danh sách thức uống</h2>
+
+            <p>Tìm kiếm và quản lý các thức uống hiện có.</p>
+        </div>
+
+        <div class="drink-count">
+            {{ danhSachThucUong.length }} thức uống
+        </div>
+    </div>
+
+    <div class="search-bar">
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+
+            <input type="text" [(ngModel)]="tuKhoaTimKiem" placeholder="Tìm theo tên thức uống...">
+        </div>
+    </div>
+
+    <div class="empty-message" *ngIf="khongTimThayThucUong">
+        Không tìm thấy thức uống
+        "<strong>{{ tuKhoaTimKiem }}</strong>".
+    </div>
+
+    <div class="table-wrapper" *ngIf="danhSachThucUongHienThi.length > 0">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Thức uống</th>
+                    <th>Size M</th>
+                    <th>Size L</th>
+                    <th>Danh mục</th>
+                    <th>Trạng thái</th>
+                    <th class="text-center" *ngIf="authService.laQuanLy()">
+                        Thao tác
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let tu of danhSachThucUongHienThi">
+                    <td>
+                        <span class="drink-id">
+                            #{{ tu.id }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="drink-info">
+                            <div class="drink-avatar">
+                                <img *ngIf="tu.hinhAnh" [src]="tu.hinhAnh" [alt]="tu.tenThucUong">
+
+                                <span *ngIf="!tu.hinhAnh">
+                                    ☕
+                                </span>
+                            </div>
+
+                            <div class="drink-name">
+                                <strong>
+                                    {{ tu.tenThucUong }}
+                                </strong>
+
+                                <span *ngIf="tu.hinhAnh">
+                                    Có hình ảnh
+                                </span>
+
+                                <span *ngIf="!tu.hinhAnh">
+                                    Chưa có hình ảnh
+                                </span>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="price">
+                            {{ tu.giaSizeM | number }} đ
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="price">
+                            {{ tu.giaSizeL | number }} đ
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="category-name">
+                            {{ layTenDanhMuc(tu.danhMucThucUongId) }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge" [ngClass]="
+                tu.trangThai
+                  ? 'badge-success'
+                  : 'badge-danger'
+              ">
+                            <span class="badge-dot"></span>
+
+                            {{
+                            tu.trangThai
+                            ? 'Đang bán'
+                            : 'Ngừng bán'
+                            }}
+                        </span>
+                    </td>
+
+                    <td class="text-center" *ngIf="authService.laQuanLy()">
+
+                        <button type="button" class="btn-outline btn-sm" (click)="chonSua(tu)">
+                            Sửa
+                        </button>
+
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="no-data" *ngIf="
+      danhSachThucUong.length === 0 &&
+      !tuKhoaTimKiem
+    ">
+        <div class="no-data-icon">
+            ☕
+        </div>
+
+        <strong>
+            Chưa có thức uống nào
+        </strong>
+
+        <p>
+            Hãy thêm thức uống đầu tiên vào hệ thống.
+        </p>
+    </div>
+</section>

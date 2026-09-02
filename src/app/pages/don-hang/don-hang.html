@@ -1,0 +1,610 @@
+<div class="order-page">
+
+  <!-- ===============================
+       HEADER
+  ================================ -->
+
+  <div class="page-heading">
+
+    <div>
+      <h1>Đơn hàng</h1>
+      <p>
+        Chọn thức uống và tạo đơn hàng cho khách.
+      </p>
+    </div>
+
+    <div class="employee-select">
+
+      <label>Nhân viên phụ trách</label>
+
+      <select [(ngModel)]="nhanVienId">
+
+        <option [ngValue]="0">
+          -- Chọn nhân viên --
+        </option>
+
+        <option *ngFor="
+            let nv of danhSachNhanVienDangLamViec
+          " [ngValue]="nv.id">
+
+          {{ nv.maNhanVien }}
+          -
+          {{ nv.hoTen }}
+
+        </option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===============================
+       POS AREA
+  ================================ -->
+
+  <div class="pos-layout">
+
+
+    <!-- ===============================
+         LEFT - PRODUCTS
+    ================================ -->
+
+    <section class="product-area">
+
+
+      <!-- TOOLBAR -->
+
+      <div class="product-toolbar">
+
+        <div class="search-box">
+
+          <span class="search-icon">
+            ⌕
+          </span>
+
+          <input type="text" [(ngModel)]="tuKhoa" placeholder="Tìm thức uống...">
+
+        </div>
+
+      </div>
+
+
+      <!-- TITLE -->
+
+      <div class="section-title">
+
+        <div>
+          <h2>Thức uống</h2>
+
+          <p>
+            {{ danhSachThucUongDangBan.length }}
+            sản phẩm đang bán
+          </p>
+        </div>
+
+      </div>
+
+      <div class="product-heading">
+        <h2>Thức uống</h2>
+        <span>{{ danhSachThucUongDangBan.length }} sản phẩm đang bán</span>
+      </div>
+
+      <div class="category-filter">
+
+        <button type="button" class="category-filter-btn" [class.active]="danhMucDangChon === 0"
+          (click)="chonDanhMuc(0)">
+          Tất cả
+        </button>
+
+        <button type="button" class="category-filter-btn" *ngFor="let dm of danhSachDanhMuc"
+          [class.active]="danhMucDangChon === dm.id" (click)="chonDanhMuc(dm.id)">
+          {{ dm.tenDanhMuc }}
+        </button>
+
+      </div>
+
+      <div class="product-grid">
+        <!-- card thức uống -->
+      </div>
+
+      <!-- PRODUCT GRID -->
+
+      <div class="product-grid" *ngIf="
+          danhSachThucUongDangBan.length > 0
+        ">
+
+        <button type="button" class="product-card" *ngFor="
+            let tu of danhSachThucUongDangBan
+          " (click)="chonThucUong(tu)">
+
+          <!-- IMAGE -->
+
+          <div class="product-image">
+            <img *ngIf="tu.hinhAnh" [src]="tu.hinhAnh" [alt]="tu.tenThucUong">
+
+            <span *ngIf="!tu.hinhAnh">☕</span>
+          </div>
+
+          <!-- INFO -->
+
+          <div class="product-info">
+
+            <h3>
+              {{ tu.tenThucUong }}
+            </h3>
+
+            <div class="product-price">
+              {{ tu.giaSizeM | number }}đ
+              -
+              {{ tu.giaSizeL | number }}đ
+            </div>
+
+            <div class="all-prices">
+
+              <span>
+                M:
+                {{ tu.giaSizeM | number }}đ
+              </span>
+
+              <span>
+                L:
+                {{ tu.giaSizeL | number }}đ
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="add-product">
+            +
+          </div>
+
+        </button>
+
+      </div>
+
+      <!-- EMPTY -->
+
+      <div class="empty-products" *ngIf="danhSachThucUongDangBan.length === 0">
+
+        <div>☕</div>
+
+        <strong>
+          Không tìm thấy thức uống
+        </strong>
+
+        <p>
+          Thử tìm kiếm với từ khóa khác.
+        </p>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===============================
+         RIGHT - CURRENT ORDER
+    ================================ -->
+
+    <aside class="order-panel">
+
+      <div class="order-panel-header">
+
+        <div>
+
+          <span class="order-label">
+            ĐƠN HÀNG HIỆN TẠI
+          </span>
+
+          <h2>
+            Đơn mới
+          </h2>
+
+        </div>
+
+        <span class="item-count">
+
+          {{ tongSoLuong }} món
+
+        </span>
+
+      </div>
+
+
+      <!-- EMPTY CART -->
+
+      <div class="empty-order" *ngIf="
+          danhSachChiTiet.length === 0
+        ">
+
+        <div class="empty-order-icon">
+          ☕
+        </div>
+
+        <strong>
+          Chưa có thức uống
+        </strong>
+
+        <p>
+          Chọn thức uống bên trái để thêm vào đơn.
+        </p>
+
+      </div>
+
+
+      <!-- ORDER ITEMS -->
+
+      <div class="order-items" *ngIf="
+          danhSachChiTiet.length > 0
+        ">
+
+        <div class="order-item" *ngFor="
+            let ct of danhSachChiTiet;
+            let i = index
+          ">
+
+
+          <div class="item-top">
+
+            <div>
+
+              <strong>
+                {{ layTenThucUong(ct.thucUongId) }}
+              </strong>
+
+              <span>
+                Size {{ ct.size }}
+              </span>
+
+            </div>
+
+
+            <button type="button" class="remove-button" (click)="xoaChiTiet(i)">
+
+              ×
+
+            </button>
+
+          </div>
+
+
+          <div class="item-bottom">
+
+            <div class="quantity-control">
+
+              <button type="button" (click)="giamSoLuong(ct)">
+
+                −
+
+              </button>
+
+              <span>
+                {{ ct.soLuong }}
+              </span>
+
+              <button type="button" (click)="tangSoLuong(ct)">
+
+                +
+
+              </button>
+
+            </div>
+
+
+            <strong class="item-total">
+
+              {{ tinhThanhTien(ct) | number }} đ
+
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- TOTAL -->
+
+      <div class="order-summary">
+
+        <div class="summary-row">
+
+          <span>Số lượng</span>
+
+          <strong>
+            {{ tongSoLuong }} món
+          </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>Tạm tính</span>
+
+          <strong>
+            {{ tongTienTamTinh | number }} đ
+          </strong>
+
+        </div>
+
+        <div class="summary-total">
+
+          <span>
+            Tổng tiền
+          </span>
+
+          <strong>
+            {{ tongTienTamTinh | number }} đ
+          </strong>
+
+        </div>
+
+
+        <button type="button" class="create-order-button" [disabled]="
+            nhanVienId === 0 ||
+            danhSachChiTiet.length === 0
+          " (click)="taoDonHang()">
+
+          Tạo đơn hàng
+
+        </button>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- POPUP CHỌN SIZE -->
+
+  <div class="size-modal-backdrop" *ngIf="thucUongDangChon" (click)="dongChonSize()">
+
+    <div class="size-modal" (click)="$event.stopPropagation()">
+
+      <button type="button" class="modal-close" (click)="dongChonSize()">
+        ×
+      </button>
+
+
+      <div class="size-modal-icon">
+        ☕
+      </div>
+
+
+      <h2>
+        {{ thucUongDangChon.tenThucUong }}
+      </h2>
+
+      <p>
+        Chọn size cho thức uống
+      </p>
+
+
+      <div class="size-options">
+
+        <button type="button" class="size-option" (click)="themThucUongTheoSize('M')">
+
+          <span class="size-name">
+            M
+          </span>
+
+          <span class="size-description">
+            Size vừa
+          </span>
+
+          <strong>
+            {{ thucUongDangChon.giaSizeM | number }} đ
+          </strong>
+
+        </button>
+
+
+        <button type="button" class="size-option" (click)="themThucUongTheoSize('L')">
+
+          <span class="size-name">
+            L
+          </span>
+
+          <span class="size-description">
+            Size lớn
+          </span>
+
+          <strong>
+            {{ thucUongDangChon.giaSizeL | number }} đ
+          </strong>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ===============================
+       HISTORY
+  ================================ -->
+
+  <div class="order-filter">
+
+    <div class="filter-group filter-search">
+      <label>Tìm kiếm</label>
+
+      <input type="text" [(ngModel)]="tuKhoaDonHang" placeholder="Mã đơn, mã hoặc tên nhân viên...">
+    </div>
+
+    <div class="filter-group">
+      <label>Trạng thái</label>
+
+      <select [(ngModel)]="trangThaiDonHang">
+        <option value="">Tất cả trạng thái</option>
+        <option value="Mới tạo">Mới tạo</option>
+        <option value="Đã thanh toán">Đã thanh toán</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Nhân viên</label>
+
+      <select [(ngModel)]="nhanVienLocId">
+        <option [ngValue]="0">Tất cả nhân viên</option>
+
+        <option *ngFor="let nv of danhSachNhanVien" [ngValue]="nv.id">
+          {{ nv.maNhanVien }} - {{ nv.hoTen }}
+        </option>
+      </select>
+    </div>
+
+  </div>
+
+  <section class="history-section">
+
+    <div class="history-heading">
+
+      <div>
+        <h2>Đơn hàng gần đây</h2>
+
+        <p>
+          Theo dõi các đơn hàng đã được tạo.
+        </p>
+      </div>
+
+      <span>
+        {{ danhSachDonHangDaLoc.length }} đơn hàng
+      </span>
+
+    </div>
+
+    <div class="loading-message" *ngIf="dangTaiDonHang">
+      Đang tải danh sách đơn hàng...
+    </div>
+
+
+    <div class="error-message" *ngIf="loiTaiDonHang">
+      <span>
+        {{ loiTaiDonHang }}
+      </span>
+
+      <button type="button" class="btn-secondary" (click)="loadDonHang()">
+        Thử lại
+      </button>
+    </div>
+
+    <div class="table-container" *ngIf="
+    !dangTaiDonHang &&
+    !loiTaiDonHang &&
+    danhSachDonHangDaLoc.length > 0
+  ">
+
+      <table>
+
+        <thead>
+          <tr>
+
+            <th>Mã đơn</th>
+
+            <th>
+              Nhân viên
+            </th>
+
+            <th>
+              Thời gian
+            </th>
+
+            <th>
+              Tổng tiền
+            </th>
+
+            <th>
+              Trạng thái
+            </th>
+
+          </tr>
+        </thead>
+
+
+        <tbody>
+
+          <tr *ngFor="let dh of danhSachDonHangDaLoc">
+
+            <td>
+              <strong>
+                #{{ dh.id }}
+              </strong>
+            </td>
+
+            <td>
+              {{ dh.nhanVien?.maNhanVien }}
+              -
+              {{ dh.nhanVien?.hoTen }}
+            </td>
+
+            <td>
+              {{
+              dh.ngayGioTao
+              | date:'dd/MM/yyyy HH:mm'
+              }}
+            </td>
+
+            <td class="money">
+              {{ dh.tongTien | number }} đ
+            </td>
+
+            <td>
+
+              <span class="status" [class.paid]="
+                  dh.trangThai ===
+                  'Đã thanh toán'
+                ">
+
+                {{ dh.trangThai }}
+
+              </span>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="no-data" *ngIf="khongCoDonHang">
+      <div class="no-data-icon">
+        ☕
+      </div>
+
+      <strong>
+        Chưa có đơn hàng nào
+      </strong>
+
+      <p>
+        Hãy tạo đơn hàng đầu tiên cho hệ thống.
+      </p>
+    </div>
+
+
+    <div class="no-data" *ngIf="khongCoKetQuaDonHang">
+      <div class="no-data-icon">
+        ⌕
+      </div>
+
+      <strong>
+        Không tìm thấy đơn hàng
+      </strong>
+
+      <p>
+        Thử thay đổi từ khóa hoặc bộ lọc.
+      </p>
+    </div>
+
+  </section>
+
+</div>

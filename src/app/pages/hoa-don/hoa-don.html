@@ -1,0 +1,430 @@
+<div class="page-header">
+  <div>
+    <h1>Quản lý hóa đơn</h1>
+    <p>Thanh toán đơn hàng và theo dõi lịch sử hóa đơn.</p>
+  </div>
+</div>
+
+<!-- THANH TOÁN -->
+<section class="page-card payment-card">
+
+  <div class="section-heading">
+    <div>
+      <h2>Thanh toán đơn hàng</h2>
+      <p>Chọn đơn hàng chưa thanh toán và phương thức thanh toán.</p>
+    </div>
+
+    <div class="payment-icon">
+      ₫
+    </div>
+  </div>
+
+  <div class="payment-form">
+
+    <div class="form-group">
+      <label>Đơn hàng</label>
+
+      <select [(ngModel)]="donHangId">
+        <option [ngValue]="0">
+          -- Chọn đơn hàng --
+        </option>
+
+        <option *ngFor="let dh of danhSachDonHangChuaThanhToan" [ngValue]="dh.id">
+
+          Đơn #{{ dh.id }}
+          - {{ dh.nhanVien?.maNhanVien }}
+          - {{ dh.tongTien | number }} đ
+
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Phương thức thanh toán</label>
+
+      <select [(ngModel)]="phuongThucThanhToan">
+        <option value="">
+          -- Chọn phương thức --
+        </option>
+
+        <option value="Tiền mặt">
+          Tiền mặt
+        </option>
+
+        <option value="Chuyển khoản">
+          Chuyển khoản
+        </option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- THÔNG TIN ĐƠN ĐƯỢC CHỌN -->
+  <div class="selected-order" *ngIf="donHangId !== 0">
+
+    <div>
+      <span>Đơn hàng</span>
+      <strong>#{{ donHangId }}</strong>
+    </div>
+
+    <div class="selected-order-total">
+      <span>Tổng thanh toán</span>
+
+      <strong>
+        {{ layDonHang(donHangId)?.tongTien | number }} đ
+      </strong>
+    </div>
+
+  </div>
+
+  <button type="button" class="payment-button" (click)="thanhToan()" [disabled]="!donHangId || dangThanhToan">
+    {{ dangThanhToan ? 'Đang thanh toán...' : 'Thanh toán' }}
+  </button>
+
+</section>
+
+
+<!-- CHI TIẾT HÓA ĐƠN -->
+<section class="page-card invoice-detail" *ngIf="hoaDonDangXem">
+
+  <div class="invoice-detail-header">
+
+    <div>
+      <span class="invoice-label">CHI TIẾT HÓA ĐƠN</span>
+
+      <h2>
+        Hóa đơn #{{ hoaDonDangXem.id }}
+      </h2>
+    </div>
+
+
+    <div class="invoice-detail-actions">
+
+      <button type="button" class="print-btn" (click)="inHoaDon()">
+        In hóa đơn
+      </button>
+
+      <button type="button" class="close-btn" (click)="dongChiTiet()">
+        ×
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- THÔNG TIN HÓA ĐƠN -->
+  <div class="invoice-info-grid">
+
+    <div class="invoice-info-item">
+      <span>Đơn hàng</span>
+
+      <strong>
+        #{{ hoaDonDangXem.donHangId }}
+      </strong>
+    </div>
+
+    <div class="invoice-info-item">
+      <span>Nhân viên</span>
+
+      <strong>
+        {{ hoaDonDangXem.donHang?.nhanVien?.maNhanVien }}
+        -
+        {{ hoaDonDangXem.donHang?.nhanVien?.hoTen }}
+      </strong>
+    </div>
+
+    <div class="invoice-info-item">
+      <span>Ngày thanh toán</span>
+
+      <strong>
+        {{
+        hoaDonDangXem.ngayGioThanhToan
+        | date:'dd/MM/yyyy HH:mm'
+        }}
+      </strong>
+    </div>
+
+    <div class="invoice-info-item">
+      <span>Phương thức</span>
+
+      <strong>
+        {{ hoaDonDangXem.phuongThucThanhToan }}
+      </strong>
+    </div>
+
+  </div>
+
+
+  <!-- DANH SÁCH MÓN -->
+  <div class="invoice-products">
+
+    <h3>Danh sách thức uống</h3>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Thức uống</th>
+            <th>Size</th>
+            <th>Số lượng</th>
+            <th>Đơn giá</th>
+            <th>Thành tiền</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="
+              let ct of hoaDonDangXem.donHang?.chiTietDonHangs
+            ">
+
+            <td>
+              <div class="product-name">
+
+                <div class="product-icon">
+                  ☕
+                </div>
+
+                <strong>
+                  {{ ct.thucUong?.tenThucUong }}
+                </strong>
+
+              </div>
+            </td>
+
+            <td>
+              <span class="size-badge">
+                {{ ct.size }}
+              </span>
+            </td>
+
+            <td>
+              {{ ct.soLuong }}
+            </td>
+
+            <td>
+              {{ ct.donGia | number }} đ
+            </td>
+
+            <td>
+              <strong class="money">
+                {{ ct.thanhTien | number }} đ
+              </strong>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- TỔNG -->
+  <div class="invoice-total">
+
+    <span>Tổng thanh toán</span>
+
+    <strong>
+      {{ hoaDonDangXem.tongTien | number }} đ
+    </strong>
+
+  </div>
+
+</section>
+
+
+<!-- DANH SÁCH HÓA ĐƠN -->
+<section class="page-card">
+
+  <div class="section-heading">
+
+    <div>
+      <h2>Danh sách hóa đơn</h2>
+      <p>Theo dõi các hóa đơn đã thanh toán.</p>
+    </div>
+
+    <div class="invoice-count">
+      {{ danhSachHoaDonDaLoc.length }} hóa đơn
+    </div>
+
+  </div>
+
+  <!-- BỘ LỌC HÓA ĐƠN -->
+  <div class="invoice-filter">
+
+    <div class="filter-group filter-search">
+      <label>Tìm kiếm</label>
+
+      <input type="text" [(ngModel)]="tuKhoaTimKiem" placeholder="Mã hóa đơn hoặc đơn hàng...">
+    </div>
+
+    <div class="filter-group">
+      <label>Phương thức</label>
+
+      <select [(ngModel)]="phuongThucLoc">
+        <option value="">Tất cả</option>
+        <option value="Tiền mặt">Tiền mặt</option>
+        <option value="Chuyển khoản">Chuyển khoản</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Ngày thanh toán</label>
+
+      <input type="date" [(ngModel)]="ngayLoc">
+    </div>
+
+  </div>
+
+
+  <div class="loading-message" *ngIf="dangTaiHoaDon">
+    Đang tải danh sách hóa đơn...
+  </div>
+
+
+  <div class="error-message" *ngIf="loiTaiHoaDon">
+    <span>
+      {{ loiTaiHoaDon }}
+    </span>
+
+    <button type="button" class="btn-secondary" (click)="loadHoaDon()">
+      Thử lại
+    </button>
+  </div>
+
+  <div class="table-wrapper" *ngIf="
+    !dangTaiHoaDon &&
+    !loiTaiHoaDon &&
+    danhSachHoaDonDaLoc.length > 0
+  ">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Hóa đơn</th>
+          <th>Đơn hàng</th>
+          <th>Nhân viên</th>
+          <th>Ngày thanh toán</th>
+          <th>Tổng tiền</th>
+          <th>Phương thức</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let hd of danhSachHoaDonDaLoc">
+
+          <td>
+            <span class="invoice-id">
+              #{{ hd.id }}
+            </span>
+          </td>
+
+          <td>
+            #{{ hd.donHangId }}
+          </td>
+
+          <td>
+
+            <div class="employee-info">
+
+              <div class="employee-avatar">
+                NV
+              </div>
+
+              <div>
+
+                <strong>
+                  {{ hd.donHang?.nhanVien?.hoTen }}
+                </strong>
+
+                <span>
+                  {{ hd.donHang?.nhanVien?.maNhanVien }}
+                </span>
+
+              </div>
+
+            </div>
+
+          </td>
+
+          <td>
+            {{
+            hd.ngayGioThanhToan
+            | date:'dd/MM/yyyy HH:mm'
+            }}
+          </td>
+
+          <td>
+            <strong class="money">
+              {{ hd.tongTien | number }} đ
+            </strong>
+          </td>
+
+          <td>
+            <span class="payment-method">
+              {{ hd.phuongThucThanhToan }}
+            </span>
+          </td>
+
+          <td>
+            <button type="button" class="btn-outline btn-sm" (click)="xemChiTiet(hd.id)">
+
+              Xem chi tiết
+
+            </button>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+
+  <!-- KHÔNG CÓ HÓA ĐƠN -->
+  <div class="no-data" *ngIf="khongCoHoaDon">
+
+    <div class="no-data-icon">
+      ₫
+    </div>
+
+    <strong>
+      Chưa có hóa đơn nào
+    </strong>
+
+    <p>
+      Hóa đơn sẽ được tạo sau khi đơn hàng được thanh toán.
+    </p>
+
+  </div>
+
+
+  <div class="no-data" *ngIf="khongCoKetQuaHoaDon">
+
+    <div class="no-data-icon">
+      ⌕
+    </div>
+
+    <strong>
+      Không tìm thấy hóa đơn
+    </strong>
+
+    <p>
+      Thử thay đổi từ khóa hoặc bộ lọc.
+    </p>
+
+  </div>
+
+</section>

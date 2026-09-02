@@ -1,0 +1,312 @@
+<div class="page-header">
+  <div>
+    <h1>Quản lý danh mục thức uống</h1>
+
+    <p>
+      Quản lý các nhóm thức uống đang được sử dụng trong hệ thống.
+    </p>
+  </div>
+</div>
+
+
+<!-- =========================
+     THÊM DANH MỤC
+========================= -->
+
+<section class="page-card" *ngIf="authService.laQuanLy()">
+
+  <div class="section-heading">
+
+    <div>
+      <span class="section-label">
+        DANH MỤC MỚI
+      </span>
+
+      <h2>
+        Thêm danh mục
+      </h2>
+
+      <p>
+        Tạo một danh mục thức uống mới.
+      </p>
+    </div>
+
+  </div>
+
+
+  <form class="category-form" (ngSubmit)="themDanhMuc()">
+
+    <div class="form-group">
+
+      <label for="tenDanhMuc">
+        Tên danh mục
+      </label>
+
+      <input id="tenDanhMuc" type="text" name="tenDanhMuc" [(ngModel)]="danhMucMoi.tenDanhMuc"
+        placeholder="Ví dụ: Cà phê" required>
+
+    </div>
+
+
+    <div class="category-form-action">
+
+      <button type="submit" class="btn-primary">
+        <span>＋</span>
+        Thêm danh mục
+      </button>
+
+    </div>
+
+  </form>
+
+</section>
+
+
+<!-- =========================
+     SỬA DANH MỤC
+========================= -->
+
+<section class="page-card edit-card" *ngIf="danhMucDangSua && authService.laQuanLy()">
+
+  <div class="section-heading">
+
+    <div>
+
+      <span class="section-label">
+        CHỈNH SỬA
+      </span>
+
+      <h2>
+        Sửa danh mục
+      </h2>
+
+      <p>
+        Đang chỉnh sửa
+        <strong>
+          {{ danhMucDangSua.tenDanhMuc }}
+        </strong>
+      </p>
+
+    </div>
+
+
+    <button type="button" class="close-edit-btn" title="Đóng" (click)="huySua()">
+      ×
+    </button>
+
+  </div>
+
+
+  <form class="form-grid" (ngSubmit)="capNhatDanhMuc()">
+
+    <div class="form-group">
+
+      <label>
+        Tên danh mục
+      </label>
+
+      <input type="text" name="tenDanhMucSua" [(ngModel)]="duLieuSua.tenDanhMuc" required>
+
+    </div>
+
+
+    <div class="form-group">
+
+      <label>
+        Trạng thái
+      </label>
+
+      <select name="trangThaiSua" [(ngModel)]="duLieuSua.trangThai">
+
+        <option [ngValue]="true">
+          Hoạt động
+        </option>
+
+        <option [ngValue]="false">
+          Ngừng hoạt động
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <div class="form-actions full-width">
+
+      <button type="submit" class="btn-primary">
+        Cập nhật
+      </button>
+
+
+      <button type="button" class="btn-secondary" (click)="huySua()">
+        Hủy
+      </button>
+
+    </div>
+
+  </form>
+
+</section>
+
+
+<!-- =========================
+     DANH SÁCH DANH MỤC
+========================= -->
+
+<section class="page-card">
+
+  <div class="section-heading list-heading">
+
+    <div>
+
+      <span class="section-label">
+        DANH SÁCH
+      </span>
+
+      <h2>
+        Danh sách danh mục
+      </h2>
+
+      <p>
+        Các danh mục thức uống hiện có trong hệ thống.
+      </p>
+
+    </div>
+
+
+    <div class="category-count">
+      {{ danhSachDanhMuc.length }} danh mục
+    </div>
+
+  </div>
+
+
+  <div class="table-wrapper" *ngIf="danhSachDanhMuc.length > 0">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>
+            ID
+          </th>
+
+          <th>
+            Tên danh mục
+          </th>
+
+          <th>
+            Trạng thái
+          </th>
+
+          <th class="text-center" *ngIf="authService.laQuanLy()">
+            Thao tác
+          </th>
+
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+        <tr *ngFor="let dm of danhSachDanhMuc">
+
+          <td>
+
+            <span class="category-id">
+              #{{ dm.id }}
+            </span>
+
+          </td>
+
+
+          <td>
+
+            <div class="category-info">
+
+              <div class="category-icon">
+                ☕
+              </div>
+
+
+              <div class="category-name">
+
+                <strong>
+                  {{ dm.tenDanhMuc }}
+                </strong>
+
+                <span>
+                  Danh mục thức uống
+                </span>
+
+              </div>
+
+            </div>
+
+          </td>
+
+
+          <td>
+
+            <span class="badge" [ngClass]="
+                dm.trangThai
+                  ? 'badge-success'
+                  : 'badge-danger'
+              ">
+
+              <span class="badge-dot">
+              </span>
+
+
+              {{
+              dm.trangThai
+              ? 'Hoạt động'
+              : 'Ngừng hoạt động'
+              }}
+
+            </span>
+
+          </td>
+
+
+          <td class="text-center" *ngIf="authService.laQuanLy()">
+
+            <button type="button" class="btn-outline btn-sm" (click)="chonSua(dm)">
+              Sửa
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+
+  <!-- KHÔNG CÓ DỮ LIỆU -->
+
+  <div class="no-data" *ngIf="danhSachDanhMuc.length === 0">
+
+    <div class="no-data-icon">
+      ☕
+    </div>
+
+
+    <strong>
+      Chưa có danh mục thức uống
+    </strong>
+
+
+    <p>
+      Hãy thêm danh mục đầu tiên vào hệ thống.
+    </p>
+
+  </div>
+
+</section>

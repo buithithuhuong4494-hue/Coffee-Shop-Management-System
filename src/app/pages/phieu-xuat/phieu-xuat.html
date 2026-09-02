@@ -1,0 +1,770 @@
+<div class="page-header">
+
+  <div>
+
+    <h1>
+      Quản lý phiếu xuất
+    </h1>
+
+    <p>
+      Tạo phiếu xuất nguyên liệu và theo dõi lịch sử xuất kho.
+    </p>
+
+  </div>
+
+</div>
+
+
+<div class="receipt-layout">
+
+
+  <!-- BÊN TRÁI -->
+
+  <div class="receipt-left">
+
+
+    <!-- THÔNG TIN PHIẾU -->
+
+    <section class="page-card">
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="section-label">
+            THÔNG TIN CHUNG
+          </span>
+
+          <h2>
+            Thông tin phiếu xuất
+          </h2>
+
+          <p>
+            Chọn nhân viên và nhập lý do xuất kho.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <div class="form-group">
+
+          <label>
+            Nhân viên thực hiện
+          </label>
+
+          <select [(ngModel)]="nhanVienId">
+
+            <option [ngValue]="0">
+              -- Chọn nhân viên --
+            </option>
+
+            <option *ngFor="
+                let nv of
+                danhSachNhanVienDangLamViec
+              " [ngValue]="nv.id">
+
+              {{ nv.maNhanVien }}
+              -
+              {{ nv.hoTen }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Lý do xuất
+          </label>
+
+          <input type="text" [(ngModel)]="lyDoXuat" placeholder="Ví dụ: Xuất dùng trong ngày">
+
+        </div>
+
+
+        <div class="form-group full-width">
+
+          <label>
+            Ghi chú
+          </label>
+
+          <input type="text" [(ngModel)]="ghiChu" placeholder="Nhập ghi chú nếu có">
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- THÊM NGUYÊN LIỆU -->
+
+    <section class="page-card">
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="section-label">
+            CHI TIẾT XUẤT KHO
+          </span>
+
+          <h2>
+            Thêm nguyên liệu xuất
+          </h2>
+
+          <p>
+            Chọn nguyên liệu và nhập số lượng cần xuất.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <div class="form-group full-width">
+
+          <label>
+            Nguyên liệu
+          </label>
+
+          <select [(ngModel)]="
+              chiTietMoi.nguyenLieuId
+            ">
+
+            <option [ngValue]="0">
+              -- Chọn nguyên liệu --
+            </option>
+
+            <option *ngFor="
+                let nl of
+                danhSachNguyenLieu
+              " [ngValue]="nl.id">
+
+              {{ nl.tenNguyenLieu }}
+              -
+              Tồn:
+              {{ nl.soLuongTon | number }}
+              {{ nl.donViTinh }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Số lượng xuất
+          </label>
+
+          <input type="number" [(ngModel)]="
+              chiTietMoi.soLuong
+            " min="0" placeholder="0">
+
+        </div>
+
+
+        <!-- THÔNG TIN TỒN -->
+
+        <div class="stock-preview" *ngIf="
+            layNguyenLieu(
+              chiTietMoi.nguyenLieuId
+            ) as nl
+          ">
+
+          <span>
+            Tồn hiện tại
+          </span>
+
+          <strong>
+            {{ nl.soLuongTon | number }}
+            {{ nl.donViTinh }}
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <div class="form-actions">
+
+        <button type="button" class="btn-primary" (click)="themChiTiet()">
+
+          <span>
+            ＋
+          </span>
+
+          Thêm vào phiếu
+
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- BÊN PHẢI -->
+
+  <aside class="receipt-right">
+
+    <section class="page-card summary-card">
+
+      <div class="summary-header">
+
+        <div>
+
+          <span class="section-label">
+            PHIẾU ĐANG TẠO
+          </span>
+
+          <h2>
+            Chi tiết phiếu xuất
+          </h2>
+
+          <p>
+            {{ danhSachChiTiet.length }}
+            nguyên liệu
+          </p>
+
+        </div>
+
+
+        <div class="summary-icon">
+          ↑
+        </div>
+
+      </div>
+
+
+      <!-- EMPTY -->
+
+      <div class="detail-empty" *ngIf="
+          danhSachChiTiet.length === 0
+        ">
+
+        <div class="detail-empty-icon">
+          ◈
+        </div>
+
+        <strong>
+          Phiếu xuất đang trống
+        </strong>
+
+        <p>
+          Thêm nguyên liệu để bắt đầu tạo phiếu xuất.
+        </p>
+
+      </div>
+
+
+      <!-- DANH SÁCH CHI TIẾT -->
+
+      <div class="detail-list" *ngIf="
+          danhSachChiTiet.length > 0
+        ">
+
+        <div class="detail-item" *ngFor="
+            let ct of danhSachChiTiet;
+            let i = index
+          ">
+
+          <div class="detail-item-main">
+
+            <div class="detail-icon">
+              ◈
+            </div>
+
+
+            <div class="detail-content">
+
+              <strong>
+                {{
+                layTenNguyenLieu(
+                ct.nguyenLieuId
+                )
+                }}
+              </strong>
+
+              <p>
+                Xuất:
+                <b>
+                  {{ ct.soLuong | number }}
+                </b>
+
+                {{
+                layNguyenLieu(
+                ct.nguyenLieuId
+                )?.donViTinh
+                }}
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <button type="button" class="remove-btn" title="Xóa nguyên liệu" (click)="xoaChiTiet(i)">
+            ×
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div class="summary-note" *ngIf="
+          danhSachChiTiet.length > 0
+        ">
+
+        <div class="summary-note-icon">
+          i
+        </div>
+
+        <p>
+          Số lượng tồn sẽ được giảm sau khi tạo phiếu xuất thành công.
+        </p>
+
+      </div>
+
+
+      <button type="button" class="btn-primary create-receipt-btn" (click)="taoPhieuXuat()" [disabled]="
+          nhanVienId === 0 ||
+          danhSachChiTiet.length === 0
+        ">
+
+        Tạo phiếu xuất
+
+      </button>
+
+    </section>
+
+  </aside>
+
+</div>
+
+<div class="detail-modal-overlay" *ngIf="phieuXuatDangXem" (click)="dongChiTietPhieuXuat()">
+
+  <div class="detail-modal" (click)="$event.stopPropagation()">
+
+    <div class="detail-modal-header">
+
+      <div>
+
+        <span class="section-label">
+          CHI TIẾT PHIẾU XUẤT
+        </span>
+
+        <h2>
+          Phiếu #{{ phieuXuatDangXem.id }}
+        </h2>
+
+      </div>
+
+
+      <button type="button" class="modal-close" (click)="dongChiTietPhieuXuat()">
+        ×
+      </button>
+
+    </div>
+
+
+    <div class="detail-modal-info">
+
+      <div>
+
+        <span>
+          Nhân viên
+        </span>
+
+        <strong>
+          {{ phieuXuatDangXem.nhanVien?.maNhanVien }}
+          -
+          {{ phieuXuatDangXem.nhanVien?.hoTen }}
+        </strong>
+
+      </div>
+
+
+      <div>
+
+        <span>
+          Ngày xuất
+        </span>
+
+        <strong>
+          {{
+          phieuXuatDangXem.ngayXuat
+          | date:'dd/MM/yyyy HH:mm'
+          }}
+        </strong>
+
+      </div>
+
+
+      <div>
+
+        <span>
+          Lý do xuất
+        </span>
+
+        <strong>
+          {{ phieuXuatDangXem.lyDoXuat || 'Không có' }}
+        </strong>
+
+      </div>
+
+
+      <div>
+
+        <span>
+          Ghi chú
+        </span>
+
+        <strong>
+          {{ phieuXuatDangXem.ghiChu || 'Không có' }}
+        </strong>
+
+      </div>
+
+    </div>
+
+
+    <div class="detail-modal-table">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Nguyên liệu
+            </th>
+
+            <th>
+              Số lượng xuất
+            </th>
+
+            <th>
+              Đơn vị
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <tr *ngFor="
+              let ct of
+              phieuXuatDangXem.chiTietPhieuXuats
+            ">
+
+            <td>
+              {{ ct.nguyenLieu?.tenNguyenLieu }}
+            </td>
+
+            <td>
+              {{ ct.soLuong | number }}
+            </td>
+
+            <td>
+              {{ ct.nguyenLieu?.donViTinh }}
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- =========================
+     LỊCH SỬ PHIẾU XUẤT
+========================= -->
+
+<section class="page-card">
+
+  <div class="section-heading list-heading">
+
+    <div>
+
+      <span class="section-label">
+        LỊCH SỬ XUẤT KHO
+      </span>
+
+      <h2>
+        Danh sách phiếu xuất
+      </h2>
+
+      <p>
+        Theo dõi lịch sử xuất nguyên liệu trong hệ thống.
+      </p>
+
+    </div>
+
+
+    <div class="receipt-count">
+
+      {{ danhSachPhieuXuatDaLoc.length }}
+      phiếu
+
+    </div>
+
+  </div>
+
+
+  <div class="receipt-filter">
+
+    <div class="filter-group filter-search">
+
+      <label>
+        Tìm kiếm
+      </label>
+
+      <input type="text" [(ngModel)]="tuKhoaPhieuXuat" placeholder="Mã phiếu, mã hoặc tên nhân viên...">
+
+    </div>
+
+
+    <div class="filter-group">
+
+      <label>
+        Nhân viên
+      </label>
+
+      <select [(ngModel)]="nhanVienLocId">
+
+        <option [ngValue]="0">
+          Tất cả nhân viên
+        </option>
+
+        <option *ngFor="let nv of danhSachNhanVien" [ngValue]="nv.id">
+          {{ nv.maNhanVien }} - {{ nv.hoTen }}
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <div class="filter-group">
+
+      <label>
+        Ngày xuất
+      </label>
+
+      <input type="date" [(ngModel)]="ngayXuatLoc">
+
+    </div>
+
+  </div>
+
+  <div class="loading-message" *ngIf="dangTaiPhieuXuat">
+    Đang tải danh sách phiếu xuất...
+  </div>
+
+
+  <div class="error-message" *ngIf="loiTaiPhieuXuat">
+    <span>
+      {{ loiTaiPhieuXuat }}
+    </span>
+
+    <button type="button" class="btn-secondary" (click)="loadPhieuXuat()">
+      Thử lại
+    </button>
+  </div>
+
+  <div class="table-wrapper" *ngIf="
+    !dangTaiPhieuXuat &&
+    !loiTaiPhieuXuat &&
+    danhSachPhieuXuatDaLoc.length > 0
+  ">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>
+            ID
+          </th>
+
+          <th>
+            Nhân viên
+          </th>
+
+          <th>
+            Ngày xuất
+          </th>
+
+          <th>
+            Lý do xuất
+          </th>
+
+          <th>
+            Ghi chú
+          </th>
+
+          <th>
+            Thao tác
+          </th>
+
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+        <tr *ngFor="let px of danhSachPhieuXuatDaLoc">
+
+          <td>
+
+            <span class="receipt-id">
+              #{{ px.id }}
+            </span>
+
+          </td>
+
+
+          <td>
+
+            <div class="employee-info">
+
+              <div class="employee-avatar">
+                NV
+              </div>
+
+
+              <div class="employee-name">
+
+                <strong>
+                  {{ px.nhanVien?.hoTen }}
+                </strong>
+
+                <span>
+                  {{ px.nhanVien?.maNhanVien }}
+                </span>
+
+              </div>
+
+            </div>
+
+          </td>
+
+
+          <td>
+
+            <span class="date-value">
+
+              {{
+              px.ngayXuat
+              | date:'dd/MM/yyyy HH:mm'
+              }}
+
+            </span>
+
+          </td>
+
+
+          <td>
+
+            <span class="reason-value" [class.no-value]="!px.lyDoXuat">
+
+              {{
+              px.lyDoXuat ||
+              'Không có'
+              }}
+
+            </span>
+
+          </td>
+
+
+          <td>
+
+            <span class="note-value" [class.no-value]="!px.ghiChu">
+
+              {{
+              px.ghiChu ||
+              'Không có'
+              }}
+
+            </span>
+
+          </td>
+
+
+          <td>
+
+            <button type="button" class="btn-view-detail" (click)="xemChiTietPhieuXuat(px)">
+              Xem chi tiết
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+
+  <div class="no-data" *ngIf="khongCoPhieuXuat">
+
+    <div class="no-data-icon">
+      ↑
+    </div>
+
+    <strong>
+      Chưa có phiếu xuất nào
+    </strong>
+
+    <p>
+      Hãy tạo phiếu xuất đầu tiên cho hệ thống.
+    </p>
+
+  </div>
+
+
+  <div class="no-data" *ngIf="khongCoKetQuaPhieuXuat">
+
+    <div class="no-data-icon">
+      ⌕
+    </div>
+
+    <strong>
+      Không tìm thấy phiếu xuất
+    </strong>
+
+    <p>
+      Thử thay đổi điều kiện tìm kiếm hoặc bộ lọc.
+    </p>
+
+  </div>
+
+</section>

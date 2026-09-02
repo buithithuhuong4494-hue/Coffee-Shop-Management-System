@@ -1,0 +1,64 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="brand-icon">☕</div>
+
+      <div>
+        <h1>Coffee Shop</h1>
+        <p>Management System</p>
+      </div>
+    </div>
+
+    <div class="login-heading">
+      <span>ĐĂNG NHẬP HỆ THỐNG</span>
+      <h2>Chào mừng trở lại</h2>
+      <p>
+        Vui lòng đăng nhập để tiếp tục sử dụng hệ thống quản lý quán cà phê.
+      </p>
+    </div>
+
+    <form (ngSubmit)="dangNhap()">
+      <div class="form-group">
+        <label for="tenDangNhap">Tên đăng nhập</label>
+
+        <input
+          id="tenDangNhap"
+          name="tenDangNhap"
+          type="text"
+          [(ngModel)]="tenDangNhap"
+          placeholder="Nhập tên đăng nhập"
+          autocomplete="username"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="matKhau">Mật khẩu</label>
+
+        <input
+          id="matKhau"
+          name="matKhau"
+          type="password"
+          [(ngModel)]="matKhau"
+          placeholder="Nhập mật khẩu"
+          autocomplete="current-password"
+        >
+      </div>
+
+      <div class="error-message" *ngIf="thongBaoLoi">
+        {{ thongBaoLoi }}
+      </div>
+
+      <button
+        class="login-button"
+        type="submit"
+        [disabled]="dangDangNhap"
+      >
+        {{ dangDangNhap ? 'Đang đăng nhập...' : 'Đăng nhập' }}
+      </button>
+    </form>
+
+    <div class="login-footer">
+      Hệ thống quản lý quán cà phê
+    </div>
+  </div>
+</div>
