@@ -1,11 +1,13 @@
 ﻿using Coffee_Shop_Management_System.API.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Coffee_Shop_Management_System.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "QuanLy")]
     public class DashboardController : ControllerBase
     {
         private readonly AppDbContext _context;
@@ -65,6 +67,70 @@ namespace Coffee_Shop_Management_System.API.Controllers
                     dh.NgayGioTao >= homNay &&
                     dh.NgayGioTao < ngayMai);
 
+            // ================================
+            // THỐNG KÊ 7 NGÀY GẦN NHẤT
+            // ================================
+
+            var ngayBatDau = homNay.AddDays(-6);
+
+
+            // Doanh thu theo ngày
+            var doanhThuTheoNgay = await _context.HoaDons
+                .AsNoTracking()
+                .Where(hd =>
+                    hd.NgayGioThanhToan >= ngayBatDau &&
+                    hd.NgayGioThanhToan < ngayMai)
+                .GroupBy(hd => hd.NgayGioThanhToan.Date)
+                .Select(g => new
+                {
+                    Ngay = g.Key,
+                    DoanhThu = g.Sum(hd => hd.TongTien)
+                })
+                .ToListAsync();
+
+
+            // Số đơn hàng theo ngày
+            var donHangTheoNgay = await _context.DonHangs
+                .AsNoTracking()
+                .Where(dh =>
+                    dh.NgayGioTao >= ngayBatDau &&
+                    dh.NgayGioTao < ngayMai)
+                .GroupBy(dh => dh.NgayGioTao.Date)
+                .Select(g => new
+                {
+                    Ngay = g.Key,
+                    SoDonHang = g.Count()
+                })
+                .ToListAsync();
+
+
+            // Luôn tạo đủ 7 ngày,
+            // kể cả ngày không có doanh thu hoặc đơn hàng
+            var thongKe7Ngay = Enumerable
+                .Range(0, 7)
+                .Select(i =>
+                {
+                    var ngay = ngayBatDau.AddDays(i);
+
+                    var doanhThu =
+                        doanhThuTheoNgay
+                            .FirstOrDefault(x => x.Ngay == ngay)
+                            ?.DoanhThu ?? 0;
+
+                    var soDonHang =
+                        donHangTheoNgay
+                            .FirstOrDefault(x => x.Ngay == ngay)
+                            ?.SoDonHang ?? 0;
+
+                    return new
+                    {
+                        ngay = ngay.ToString("yyyy-MM-dd"),
+                        doanhThu,
+                        soDonHang
+                    };
+                })
+                .ToList();
+
             // 5 hóa đơn mới nhất
             var hoaDonMoiNhat = await _context.HoaDons
                 .AsNoTracking()
@@ -111,6 +177,8 @@ namespace Coffee_Shop_Management_System.API.Controllers
 
                 tongDoanhThu,
                 doanhThuHomNay,
+
+                thongKe7Ngay,
 
                 hoaDonMoiNhat
             });

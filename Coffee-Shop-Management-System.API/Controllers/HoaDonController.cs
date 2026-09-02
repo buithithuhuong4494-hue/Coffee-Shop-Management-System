@@ -3,11 +3,13 @@ using Coffee_Shop_Management_System.API.DTOs;
 using Coffee_Shop_Management_System.API.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Coffee_Shop_Management_System.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "BanHang,QuanLy")]
     public class HoaDonController : ControllerBase
     {
         private readonly AppDbContext _context;

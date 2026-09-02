@@ -3,6 +3,7 @@ using Coffee_Shop_Management_System.API.DTOs;
 using Coffee_Shop_Management_System.API.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Coffee_Shop_Management_System.API.Controllers
 {
@@ -19,6 +20,7 @@ namespace Coffee_Shop_Management_System.API.Controllers
 
         // GET: api/ThucUong
         [HttpGet]
+        [Authorize(Roles = "BanHang,QuanLy")]
         public async Task<ActionResult<IEnumerable<ThucUong>>> GetAll()
         {
             return await _context.ThucUongs
@@ -28,6 +30,7 @@ namespace Coffee_Shop_Management_System.API.Controllers
 
         // GET: api/ThucUong/1
         [HttpGet("{id}")]
+        [Authorize(Roles = "BanHang,QuanLy")]
         public async Task<ActionResult<ThucUong>> GetById(int id)
         {
             var thucUong = await _context.ThucUongs
@@ -47,6 +50,7 @@ namespace Coffee_Shop_Management_System.API.Controllers
 
         // POST: api/ThucUong
         [HttpPost]
+        [Authorize(Roles = "QuanLy")]
         public async Task<ActionResult<ThucUong>> Create(
             ThucUongCreateDto dto)
         {
@@ -99,6 +103,7 @@ namespace Coffee_Shop_Management_System.API.Controllers
 
         // PUT: api/ThucUong/1
         [HttpPut("{id}")]
+        [Authorize(Roles = "QuanLy")]
         public async Task<IActionResult> Update(
             int id,
             ThucUongUpdateDto dto)
@@ -154,6 +159,7 @@ namespace Coffee_Shop_Management_System.API.Controllers
 
         // GET: api/ThucUong/timkiem?ten=ca phe
         [HttpGet("timkiem")]
+        [Authorize(Roles = "BanHang,QuanLy")]
         public async Task<ActionResult<IEnumerable<ThucUong>>> TimKiem(
             string ten)
         {

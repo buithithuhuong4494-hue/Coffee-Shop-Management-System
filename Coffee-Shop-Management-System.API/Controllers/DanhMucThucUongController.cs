@@ -3,6 +3,7 @@ using Coffee_Shop_Management_System.API.DTOs;
 using Coffee_Shop_Management_System.API.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Coffee_Shop_Management_System.API.Controllers
 {
@@ -18,6 +19,7 @@ namespace Coffee_Shop_Management_System.API.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "BanHang,QuanLy")]
         public async Task<ActionResult<IEnumerable<DanhMucThucUong>>> GetAll( string? tenDanhMuc)
         {
             var query = _context.DanhMucThucUongs.AsQueryable();
@@ -32,6 +34,7 @@ namespace Coffee_Shop_Management_System.API.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize(Roles = "BanHang,QuanLy")]
         public async Task<ActionResult<DanhMucThucUong>> GetById(int id)
         {
             var danhMuc = await _context.DanhMucThucUongs.FindAsync(id);
@@ -45,6 +48,7 @@ namespace Coffee_Shop_Management_System.API.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "QuanLy")]
         public async Task<ActionResult<DanhMucThucUong>> Create(
             DanhMucThucUongCreateDto dto)
         {
@@ -65,6 +69,7 @@ namespace Coffee_Shop_Management_System.API.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "QuanLy")]
         public async Task<IActionResult> Update(
             int id,
             DanhMucThucUongUpdateDto dto)
