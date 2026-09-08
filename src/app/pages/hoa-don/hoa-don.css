@@ -414,19 +414,85 @@
 }
 
 .invoice-products table {
-    min-width: 760px;
+    width: 100%;
+    min-width: 0;
+}
+
+.invoice-products thead {
+    display: none;
+}
+
+.invoice-products tbody,
+.invoice-products tr,
+.invoice-products td {
+    display: block;
+    width: 100%;
+}
+
+.invoice-products tr {
+    margin-bottom: 12px;
+    padding: 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #fafcfa;
+}
+
+.invoice-products td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 6px 0;
+
+    border: none;
+
+    white-space: normal;
+}
+
+.invoice-products td:first-child {
+    padding-top: 0;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #edf0ed;
+}
+
+.invoice-products td:last-child {
+    padding-bottom: 0;
+}
+
+.invoice-products td:nth-child(2)::before {
+    content: "Size";
+}
+
+.invoice-products td:nth-child(3)::before {
+    content: "Số lượng";
+}
+
+.invoice-products td:nth-child(4)::before {
+    content: "Đơn giá";
+}
+
+.invoice-products td:nth-child(5)::before {
+    content: "Thành tiền";
+}
+
+.invoice-products td::before {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.invoice-products td:first-child::before {
+    display: none;
 }
 
 .invoice-products th {
     padding: 13px 14px;
-
     font-size: 10px;
-}
-
-.invoice-products td {
-    padding: 16px 14px;
-
-    font-size: 12px;
 }
 
 .product-name {
@@ -606,10 +672,13 @@
    TABLE
 ================================== */
 
-.table-container {
+.table-wrapper {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
 
     overflow-x: auto;
+    overflow-y: hidden;
 
     -webkit-overflow-scrolling: touch;
 }
@@ -946,8 +1015,48 @@ tbody tr:hover {
         font-size: 18px;
     }
 
-}
+    .invoice-products table {
+        min-width: 760px;
+    }
 
+    .invoice-products thead {
+        display: table-header-group;
+    }
+
+    .invoice-products tbody {
+        display: table-row-group;
+    }
+
+    .invoice-products tr {
+        display: table-row;
+
+        margin: 0;
+        padding: 0;
+
+        border: none;
+        border-radius: 0;
+
+        background: transparent;
+    }
+
+    .invoice-products td {
+        display: table-cell;
+        width: auto;
+
+        padding: 16px 14px;
+
+        border-bottom: 1px solid #edf0ed;
+
+        font-size: 12px;
+
+        white-space: nowrap;
+    }
+
+    .invoice-products td::before {
+        display: none;
+    }
+
+}
 
 /* ==================================
    LAPTOP >= 1024px

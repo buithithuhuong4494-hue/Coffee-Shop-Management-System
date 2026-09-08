@@ -863,6 +863,7 @@
 
 table {
     width: 100%;
+    min-width: 620px;
 
     border-collapse: collapse;
 }
@@ -900,8 +901,8 @@ tbody tr:hover {
 
 .money {
     color: #1f5e24;
-
     font-weight: 700;
+    white-space: nowrap;
 }
 
 
@@ -920,8 +921,9 @@ tbody tr:hover {
 
     font-size: 9px;
     font-weight: 700;
-}
 
+    white-space: nowrap;
+}
 .status.paid {
     background: #e8f5e9;
 

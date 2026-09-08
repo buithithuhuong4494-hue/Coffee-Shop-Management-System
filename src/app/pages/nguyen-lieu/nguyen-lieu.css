@@ -19,33 +19,19 @@
 
 
 .page-header {
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
-
 .page-header h1 {
-  margin: 0 0 6px;
+  margin: 0;
 
   color: var(--text);
 
-  font-size: 25px;
+  font-size: 28px;
   font-weight: 750;
 
   line-height: 1.25;
 }
-
-
-.page-header p {
-  max-width: 700px;
-
-  margin: 0;
-
-  color: var(--muted);
-
-  font-size: 13px;
-  line-height: 20px;
-}
-
 
 /* =========================
    CARD
@@ -55,19 +41,18 @@
   width: 100%;
   min-width: 0;
 
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 
-  padding: 18px;
+  padding: 22px;
 
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
 
   background: #ffffff;
 
   box-shadow:
-    0 2px 10px rgba(31, 94, 36, 0.04);
+    0 5px 18px rgba(31, 94, 36, 0.05);
 }
-
 
 .edit-card {
   border-left:
@@ -87,19 +72,17 @@
 
   gap: 14px;
 
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
-
 .section-heading h2 {
-  margin: 3px 0 5px;
+  margin: 0;
 
   color: var(--text);
 
   font-size: 18px;
   font-weight: 750;
 }
-
 
 .section-heading p {
   margin: 0;
@@ -114,12 +97,14 @@
 .section-label {
   display: block;
 
+  margin-bottom: 5px;
+
   color: var(--primary);
 
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
 
-  letter-spacing: 1.2px;
+  letter-spacing: 0.7px;
 }
 
 
@@ -190,7 +175,7 @@
 .form-group input,
 .form-group select {
   width: 100%;
-  height: 42px;
+  height: 46px;
 
   padding: 0 12px;
 
@@ -227,73 +212,6 @@
   box-shadow:
     0 0 0 3px rgba(47, 125, 50, 0.09);
 }
-
-
-/* =========================
-   STOCK NOTE
-========================= */
-
-.stock-note {
-  display: flex;
-
-  align-items: flex-start;
-
-  gap: 10px;
-
-  padding: 12px 13px;
-
-  border:
-    1px solid #dce8dc;
-
-  border-radius: 8px;
-
-  background: #f7fbf7;
-}
-
-
-.stock-note-icon {
-  width: 24px;
-  height: 24px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  flex-shrink: 0;
-
-  border-radius: 50%;
-
-  background:
-    var(--primary-light);
-
-  color:
-    var(--primary-dark);
-
-  font-size: 11px;
-  font-weight: 800;
-}
-
-
-.stock-note strong {
-  display: block;
-
-  margin-bottom: 3px;
-
-  color: #315334;
-
-  font-size: 11px;
-}
-
-
-.stock-note p {
-  margin: 0;
-
-  color: #708172;
-
-  font-size: 10px;
-  line-height: 16px;
-}
-
 
 /* =========================
    BUTTON
@@ -429,6 +347,96 @@ button {
   color: var(--text);
 }
 
+/* =========================
+   STOCK WARNING
+========================= */
+
+.stock-warning {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-bottom: 16px;
+  padding: 12px 14px;
+
+  border: 1px solid #f2d49b;
+  border-left: 4px solid #d97706;
+  border-radius: 9px;
+
+  background: #fffaf0;
+}
+
+.stock-warning-title {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: #92400e;
+
+  font-size: 12px;
+}
+
+.stock-warning-icon {
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #fef3c7;
+
+  color: #b45309;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.stock-warning-items {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.stock-warning-badge,
+.stock-out-badge {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 28px;
+
+  padding: 0 10px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.stock-warning-badge {
+  border: 1px solid #fed7aa;
+
+  background: #fff7ed;
+
+  color: #c2410c;
+}
+
+.stock-out-badge {
+  border: 1px solid #fecaca;
+
+  background: #fef2f2;
+
+  color: #b42318;
+}
 
 /* =========================
    SEARCH
@@ -535,25 +543,108 @@ button {
   width: 100%;
   min-width: 0;
 
-  overflow-x: auto;
+  overflow: visible;
 
-  border:
-    1px solid #e3e8e3;
-
-  border-radius: 9px;
+  border: none;
+  border-radius: 0;
 }
-
 
 table {
   width: 100%;
-
-  min-width: 720px;
+  min-width: 0;
 
   border-collapse: collapse;
+
+  background: transparent;
+}
+
+
+thead {
+  display: none;
+}
+
+tbody {
+  display: grid;
+  gap: 12px;
+}
+
+tbody tr {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  overflow: hidden;
+
+  padding: 14px;
+
+  border: 1px solid #e3e8e3;
+  border-radius: 10px;
 
   background: #ffffff;
 }
 
+tbody td {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 7px 0;
+
+  border-bottom: 1px solid #edf0ed;
+
+  white-space: normal;
+}
+
+tbody td:last-child {
+  border-bottom: none;
+}
+
+tbody td:nth-child(1)::before {
+  content: "ID";
+}
+
+tbody td:nth-child(3)::before {
+  content: "Đơn vị tính";
+}
+
+tbody td:nth-child(4)::before {
+  content: "Số lượng tồn";
+}
+
+tbody td:nth-child(5)::before {
+  content: "Tình trạng kho";
+}
+
+tbody td:nth-child(6)::before {
+  content: "Trạng thái";
+}
+
+tbody td:nth-child(7)::before {
+  content: "Thao tác";
+}
+
+tbody td::before {
+  flex-shrink: 0;
+
+  color: var(--muted);
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+tbody td:nth-child(2)::before {
+  display: none;
+}
+
+tbody td:nth-child(2) {
+  justify-content: flex-start;
+
+  padding-top: 0;
+  padding-bottom: 12px;
+}
 
 thead {
   background: #f6f8f6;
@@ -622,15 +713,14 @@ tbody tr:hover {
 
 
 .ingredient-info {
-  display: flex;
+  width: 100%;
+  min-width: 0;
 
+  display: flex;
   align-items: center;
 
   gap: 10px;
-
-  min-width: 180px;
 }
-
 
 .ingredient-icon {
   width: 42px;
@@ -887,6 +977,16 @@ tbody tr:hover {
     max-width: 360px;
   }
 
+  .stock-warning {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .stock-warning-items {
+    align-items: center;
+  }
+
 }
 
 
@@ -947,6 +1047,57 @@ tbody tr:hover {
     font-size: 14px;
   }
 
+  .table-wrapper {
+    overflow-x: auto;
+
+    border: 1px solid #e3e8e3;
+    border-radius: 9px;
+  }
+
+  table {
+    min-width: 720px;
+
+    background: #ffffff;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tbody {
+    display: table-row-group;
+  }
+
+  tbody tr {
+    display: table-row;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+  }
+
+  tbody td {
+    display: table-cell;
+    width: auto;
+
+    padding: 14px;
+
+    border-bottom: 1px solid #edf0ed;
+
+    white-space: normal;
+  }
+
+  tbody td::before {
+    display: none;
+  }
+
+  .ingredient-info {
+    min-width: 180px;
+  }
+
 }
 
 
@@ -960,24 +1111,15 @@ tbody tr:hover {
     padding: 24px;
   }
 
-
   .form-grid {
     column-gap: 20px;
 
     row-gap: 17px;
   }
 
-
-  .form-group input,
-  .form-group select {
-    height: 44px;
-  }
-
-
   .search-box input {
     height: 44px;
   }
-
 
   table {
     min-width: 780px;

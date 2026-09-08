@@ -13,25 +13,21 @@
   <header class="top-header">
 
     <div class="header-left">
-      <button class="menu-button" type="button">
+
+      <button type="button" class="menu-button" (click)="toggleMenu()" [attr.aria-expanded]="menuMo"
+        aria-label="Mở menu">
         ☰
       </button>
 
       <div class="brand">
+
         <div class="brand-icon">☕</div>
 
         <div>
-          <strong>Coffee Shop</strong>
-          <span>Management System</span>
+          <strong>TH Coffee</strong>
         </div>
       </div>
     </div>
-
-
-    <div class="header-center">
-      <span>Hệ thống quản lý quán cà phê</span>
-    </div>
-
 
     <div class="header-user">
 
@@ -43,8 +39,6 @@
         <strong>
           {{ authService.laQuanLy() ? 'Quản lý' : 'Bán hàng' }}
         </strong>
-
-        <span>Đang hoạt động</span>
       </div>
 
       <button class="logout-button" type="button" (click)="dangXuat()" title="Đăng xuất">
@@ -58,8 +52,7 @@
 
 
   <!-- MENU NGANG -->
-  <nav class="main-nav">
-
+  <nav class="main-nav" [class.open]="menuMo">
     <!-- CHỈ QUẢN LÝ -->
     <a *ngIf="authService.laQuanLy()" routerLink="/dashboard" routerLinkActive="active">
       <span class="nav-icon">⌂</span>

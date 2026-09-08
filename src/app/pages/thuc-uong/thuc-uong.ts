@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 import { AuthService } from '../../core/services/auth.service';
-
+import { ToastService } from '../../core/services/toast.service';
 import {
   ThucUongService
 } from '../../core/services/thuc-uong.service';
@@ -73,7 +73,8 @@ export class ThucUongComponent implements OnInit {
     private thucUongService: ThucUongService,
     private danhMucService: DanhMucThucUongService,
     private cdr: ChangeDetectorRef,
-    public authService: AuthService
+    public authService: AuthService,
+    private toastService: ToastService
   ) { }
 
 
@@ -135,16 +136,18 @@ export class ThucUongComponent implements OnInit {
     if (
       !this.thucUongMoi.tenThucUong.trim()
     ) {
-      alert('Vui lòng nhập tên thức uống!');
-      return;
+      this.toastService.warning(
+        'Vui lòng nhập tên thức uống!'
+      ); return;
     }
 
 
     if (
       this.thucUongMoi.danhMucThucUongId === 0
     ) {
-      alert('Vui lòng chọn danh mục!');
-      return;
+      this.toastService.warning(
+        'Vui lòng chọn danh mục!'
+      ); return;
     }
 
 
@@ -152,8 +155,9 @@ export class ThucUongComponent implements OnInit {
       this.thucUongMoi.giaSizeM <= 0 ||
       this.thucUongMoi.giaSizeL <= 0
     ) {
-      alert('Giá thức uống phải lớn hơn 0!');
-      return;
+      this.toastService.warning(
+        'Giá thức uống phải lớn hơn 0!'
+      ); return;
     }
 
 
@@ -163,7 +167,7 @@ export class ThucUongComponent implements OnInit {
 
         next: () => {
 
-          alert(
+          this.toastService.success(
             'Thêm thức uống thành công!'
           );
 
@@ -183,12 +187,12 @@ export class ThucUongComponent implements OnInit {
 
         error: (error) => {
 
-          console.error(
-            'Lỗi thêm thức uống:',
-            error
+          this.toastService.error(
+            error?.error?.message ||
+            'Không thể thêm thức uống!'
           );
 
-          alert(
+          this.toastService.error(
             'Không thể thêm thức uống!'
           );
 
@@ -234,7 +238,7 @@ export class ThucUongComponent implements OnInit {
     if (
       !this.duLieuSua.tenThucUong.trim()
     ) {
-      alert(
+      this.toastService.warning(
         'Vui lòng nhập tên thức uống!'
       );
       return;
@@ -245,7 +249,7 @@ export class ThucUongComponent implements OnInit {
       this.duLieuSua.giaSizeM <= 0 ||
       this.duLieuSua.giaSizeL <= 0
     ) {
-      alert(
+      this.toastService.warning(
         'Giá thức uống phải lớn hơn 0!'
       );
       return;
@@ -261,10 +265,9 @@ export class ThucUongComponent implements OnInit {
 
         next: () => {
 
-          alert(
+          this.toastService.success(
             'Cập nhật thức uống thành công!'
           );
-
 
           this.thucUongDangSua = null;
 
@@ -279,7 +282,8 @@ export class ThucUongComponent implements OnInit {
             error
           );
 
-          alert(
+          this.toastService.error(
+            error?.error?.message ||
             'Không thể cập nhật thức uống!'
           );
 

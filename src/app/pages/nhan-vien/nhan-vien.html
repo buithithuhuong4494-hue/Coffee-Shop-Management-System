@@ -42,10 +42,7 @@
   </div>
 
 
-  <form
-    class="form-grid"
-    (ngSubmit)="themNhanVien()"
-  >
+  <form class="form-grid" (ngSubmit)="themNhanVien()">
 
     <div class="form-group">
 
@@ -53,13 +50,7 @@
         Họ và tên
       </label>
 
-      <input
-        type="text"
-        name="hoTen"
-        [(ngModel)]="nhanVienMoi.hoTen"
-        placeholder="Nhập họ và tên"
-        required
-      >
+      <input type="text" name="hoTen" [(ngModel)]="nhanVienMoi.hoTen" placeholder="Nhập họ và tên" required>
 
     </div>
 
@@ -70,12 +61,7 @@
         Ngày sinh
       </label>
 
-      <input
-        type="date"
-        name="ngaySinh"
-        [(ngModel)]="nhanVienMoi.ngaySinh"
-        required
-      >
+      <input type="date" name="ngaySinh" [(ngModel)]="nhanVienMoi.ngaySinh" required>
 
     </div>
 
@@ -86,11 +72,7 @@
         Giới tính
       </label>
 
-      <select
-        name="gioiTinh"
-        [(ngModel)]="nhanVienMoi.gioiTinh"
-        required
-      >
+      <select name="gioiTinh" [(ngModel)]="nhanVienMoi.gioiTinh" required>
 
         <option value="">
           -- Chọn giới tính --
@@ -115,12 +97,7 @@
         Số điện thoại
       </label>
 
-      <input
-        type="text"
-        name="soDienThoai"
-        [(ngModel)]="nhanVienMoi.soDienThoai"
-        placeholder="Ví dụ: 0901234567"
-      >
+      <input type="text" name="soDienThoai" [(ngModel)]="nhanVienMoi.soDienThoai" placeholder="Ví dụ: 0901234567">
 
     </div>
 
@@ -131,12 +108,7 @@
         Email
       </label>
 
-      <input
-        type="email"
-        name="email"
-        [(ngModel)]="nhanVienMoi.email"
-        placeholder="example@email.com"
-      >
+      <input type="email" name="email" [(ngModel)]="nhanVienMoi.email" placeholder="example@email.com">
 
     </div>
 
@@ -147,11 +119,7 @@
         Chức vụ
       </label>
 
-      <select
-        name="chucVu"
-        [(ngModel)]="nhanVienMoi.chucVu"
-        required
-      >
+      <select name="chucVu" [(ngModel)]="nhanVienMoi.chucVu" required>
 
         <option value="">
           -- Chọn chức vụ --
@@ -176,10 +144,7 @@
 
     <div class="form-actions full-width">
 
-      <button
-        type="submit"
-        class="btn-primary"
-      >
+      <button type="submit" class="btn-primary">
         <span>＋</span>
         Thêm nhân viên
       </button>
@@ -195,10 +160,7 @@
      SỬA NHÂN VIÊN
 ========================= -->
 
-<section
-  class="page-card edit-card"
-  *ngIf="nhanVienDangSua"
->
+<section class="page-card edit-card" *ngIf="nhanVienDangSua">
 
   <div class="section-heading">
 
@@ -220,22 +182,14 @@
     </div>
 
 
-    <button
-      type="button"
-      class="close-edit-btn"
-      title="Đóng"
-      (click)="huySua()"
-    >
+    <button type="button" class="close-edit-btn" title="Đóng" (click)="huySua()">
       ×
     </button>
 
   </div>
 
 
-  <form
-    class="form-grid"
-    (ngSubmit)="capNhatNhanVien()"
-  >
+  <form class="form-grid" (ngSubmit)="capNhatNhanVien()">
 
     <div class="form-group">
 
@@ -243,12 +197,7 @@
         Họ và tên
       </label>
 
-      <input
-        type="text"
-        name="hoTenSua"
-        [(ngModel)]="duLieuSua.hoTen"
-        required
-      >
+      <input type="text" name="hoTenSua" [(ngModel)]="duLieuSua.hoTen" required>
 
     </div>
 
@@ -259,12 +208,7 @@
         Ngày sinh
       </label>
 
-      <input
-        type="date"
-        name="ngaySinhSua"
-        [(ngModel)]="duLieuSua.ngaySinh"
-        required
-      >
+      <input type="date" name="ngaySinhSua" [(ngModel)]="duLieuSua.ngaySinh" required>
 
     </div>
 
@@ -275,10 +219,7 @@
         Giới tính
       </label>
 
-      <select
-        name="gioiTinhSua"
-        [(ngModel)]="duLieuSua.gioiTinh"
-      >
+      <select name="gioiTinhSua" [(ngModel)]="duLieuSua.gioiTinh">
 
         <option value="Nam">
           Nam
@@ -299,11 +240,7 @@
         Số điện thoại
       </label>
 
-      <input
-        type="text"
-        name="soDienThoaiSua"
-        [(ngModel)]="duLieuSua.soDienThoai"
-      >
+      <input type="text" name="soDienThoaiSua" [(ngModel)]="duLieuSua.soDienThoai">
 
     </div>
 
@@ -314,11 +251,7 @@
         Email
       </label>
 
-      <input
-        type="email"
-        name="emailSua"
-        [(ngModel)]="duLieuSua.email"
-      >
+      <input type="email" name="emailSua" [(ngModel)]="duLieuSua.email">
 
     </div>
 
@@ -329,10 +262,7 @@
         Chức vụ
       </label>
 
-      <select
-        name="chucVuSua"
-        [(ngModel)]="duLieuSua.chucVu"
-      >
+      <select name="chucVuSua" [(ngModel)]="duLieuSua.chucVu">
 
         <option value="Quản lý">
           Quản lý
@@ -357,12 +287,9 @@
         Trạng thái làm việc
       </label>
 
-      <select
-        name="trangThaiSua"
-        [(ngModel)]="
+      <select name="trangThaiSua" [(ngModel)]="
           duLieuSua.trangThaiLamViec
-        "
-      >
+        ">
 
         <option [ngValue]="true">
           Đang làm việc
@@ -379,19 +306,12 @@
 
     <div class="form-actions full-width">
 
-      <button
-        type="submit"
-        class="btn-primary"
-      >
+      <button type="submit" class="btn-primary">
         Cập nhật
       </button>
 
 
-      <button
-        type="button"
-        class="btn-secondary"
-        (click)="huySua()"
-      >
+      <button type="button" class="btn-secondary" (click)="huySua()">
         Hủy
       </button>
 
@@ -447,21 +367,14 @@
         ⌕
       </span>
 
-      <input
-        type="text"
-        [(ngModel)]="tuKhoaTimKiem"
-        placeholder="Tìm theo mã hoặc họ tên..."
-      >
+      <input type="text" [(ngModel)]="tuKhoaTimKiem" placeholder="Tìm theo mã hoặc họ tên...">
 
     </div>
 
   </div>
 
 
-  <div
-    class="empty-message"
-    *ngIf="khongTimThayNhanVien"
-  >
+  <div class="empty-message" *ngIf="khongTimThayNhanVien">
 
     Không tìm thấy nhân viên phù hợp với
     "<strong>{{ tuKhoaTimKiem }}</strong>".
@@ -471,12 +384,9 @@
 
   <!-- TABLE -->
 
-  <div
-    class="table-wrapper"
-    *ngIf="
+  <div class="table-wrapper" *ngIf="
       danhSachNhanVienHienThi.length > 0
-    "
-  >
+    ">
 
     <table>
 
@@ -527,12 +437,10 @@
 
       <tbody>
 
-        <tr
-          *ngFor="
-            let nv of
-            danhSachNhanVienHienThi
-          "
-        >
+        <tr *ngFor="
+    let nv of
+    danhSachNhanVienHienThi
+  " [class.mobile-open]="nhanVienDangMoId === nv.id" (click)="toggleChiTietNhanVien(nv.id)">
 
           <td>
 
@@ -608,22 +516,19 @@
 
           <td>
 
-            <span
-              class="badge"
-              [ngClass]="
+            <span class="badge" [ngClass]="
                 nv.trangThaiLamViec
                   ? 'badge-success'
                   : 'badge-danger'
-              "
-            >
+              ">
 
               <span class="badge-dot">
               </span>
 
               {{
-                nv.trangThaiLamViec
-                  ? 'Đang làm việc'
-                  : 'Ngừng làm việc'
+              nv.trangThaiLamViec
+              ? 'Đang làm việc'
+              : 'Ngừng làm việc'
               }}
 
             </span>
@@ -633,11 +538,7 @@
 
           <td class="text-center">
 
-            <button
-              type="button"
-              class="btn-outline btn-sm"
-              (click)="chonSua(nv)"
-            >
+            <button type="button" class="btn-outline btn-sm" (click)="$event.stopPropagation(); chonSua(nv)">
               Sửa
             </button>
 
@@ -652,12 +553,9 @@
   </div>
 
 
-  <div
-    class="no-data"
-    *ngIf="
+  <div class="no-data" *ngIf="
       danhSachNhanVien.length === 0
-    "
-  >
+    ">
 
     <div class="no-data-icon">
       NV

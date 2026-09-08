@@ -1,10 +1,6 @@
 <div class="page-header">
     <div>
         <h1>Quản lý nguyên liệu</h1>
-
-        <p>
-            Quản lý nguyên liệu, đơn vị tính, số lượng tồn và trạng thái sử dụng.
-        </p>
     </div>
 </div>
 
@@ -26,9 +22,6 @@
                 Thêm nguyên liệu
             </h2>
 
-            <p>
-                Nhập thông tin nguyên liệu mới vào hệ thống.
-            </p>
         </div>
 
     </div>
@@ -90,26 +83,6 @@
             </select>
 
         </div>
-
-
-        <div class="stock-note full-width">
-
-            <div class="stock-note-icon">
-                i
-            </div>
-
-            <div>
-                <strong>
-                    Số lượng tồn được cập nhật tự động
-                </strong>
-
-                <p>
-                    Tồn kho sẽ thay đổi khi lập phiếu nhập hoặc phiếu xuất nguyên liệu.
-                </p>
-            </div>
-
-        </div>
-
 
         <div class="form-actions full-width">
 
@@ -251,10 +224,6 @@
                 Danh sách nguyên liệu
             </h2>
 
-            <p>
-                Tìm kiếm và theo dõi số lượng tồn của nguyên liệu.
-            </p>
-
         </div>
 
 
@@ -265,25 +234,37 @@
     </div>
 
     <div class="stock-warning" *ngIf="
-        soNguyenLieuSapHet > 0 ||
-        soNguyenLieuHetHang > 0
-    ">
+    soNguyenLieuSapHet > 0 ||
+    soNguyenLieuHetHang > 0
+">
+
+    <div class="stock-warning-title">
+        <span class="stock-warning-icon">!</span>
 
         <strong>
             Cảnh báo tồn kho
         </strong>
+    </div>
 
-        <span *ngIf="soNguyenLieuSapHet > 0">
-            {{ soNguyenLieuSapHet }}
-            nguyên liệu sắp hết
+    <div class="stock-warning-items">
+
+        <span
+            class="stock-warning-badge"
+            *ngIf="soNguyenLieuSapHet > 0"
+        >
+            Sắp hết: {{ soNguyenLieuSapHet }}
         </span>
 
-        <span *ngIf="soNguyenLieuHetHang > 0">
-            {{ soNguyenLieuHetHang }}
-            nguyên liệu đã hết
+        <span
+            class="stock-out-badge"
+            *ngIf="soNguyenLieuHetHang > 0"
+        >
+            Đã hết: {{ soNguyenLieuHetHang }}
         </span>
 
     </div>
+
+</div>
 
     <!-- TÌM KIẾM -->
 

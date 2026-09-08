@@ -16,12 +16,12 @@ import { ToastComponent } from './shared/toast/toast';
   selector: 'app-root',
   standalone: true,
   imports: [
-  CommonModule,
-  RouterOutlet,
-  RouterLink,
-  RouterLinkActive,
-  ToastComponent
-],
+    CommonModule,
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    ToastComponent
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -32,6 +32,7 @@ export class App {
   );
 
   laTrangDangNhap: boolean = false;
+  menuMo: boolean = false;
 
   constructor(
     private router: Router,
@@ -49,6 +50,8 @@ export class App {
         this.capNhatTrangHienTai(
           navigationEnd.urlAfterRedirects
         );
+
+        this.menuMo = false;
       });
   }
 
@@ -56,6 +59,10 @@ export class App {
     this.laTrangDangNhap =
       url === '/login' ||
       url.startsWith('/login?');
+  }
+
+  toggleMenu(): void {
+    this.menuMo = !this.menuMo;
   }
 
   dangXuat(): void {

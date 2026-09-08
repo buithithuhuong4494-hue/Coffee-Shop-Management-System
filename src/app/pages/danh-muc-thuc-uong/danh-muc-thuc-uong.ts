@@ -18,6 +18,7 @@ import {
 } from '../../core/models/danh-muc-thuc-uong.model';
 
 import { AuthService } from '../../core/services/auth.service';
+import { ToastService } from '../../core/services/toast.service';
 
 @Component({
   selector: 'app-danh-muc-thuc-uong',
@@ -51,7 +52,8 @@ export class DanhMucThucUongComponent implements OnInit {
   constructor(
     private danhMucService: DanhMucThucUongService,
     private cdr: ChangeDetectorRef,
-    public authService: AuthService
+    public authService: AuthService,
+    private toastService: ToastService
   ) { }
 
 
@@ -90,8 +92,9 @@ export class DanhMucThucUongComponent implements OnInit {
 
     if (!this.danhMucMoi.tenDanhMuc.trim()) {
 
-      alert('Vui lòng nhập tên danh mục!');
-
+      this.toastService.warning(
+        'Vui lòng nhập tên danh mục!'
+      );
       return;
     }
 
@@ -102,8 +105,9 @@ export class DanhMucThucUongComponent implements OnInit {
 
         next: () => {
 
-          alert('Thêm danh mục thành công!');
-
+          this.toastService.success(
+            'Thêm danh mục thành công!'
+          );
 
           this.danhMucMoi = {
             tenDanhMuc: '',
@@ -121,7 +125,10 @@ export class DanhMucThucUongComponent implements OnInit {
             error
           );
 
-          alert('Không thể thêm danh mục!');
+          this.toastService.error(
+            error?.error?.message ||
+            'Không thể thêm danh mục!'
+          );
         }
 
       });
@@ -158,8 +165,9 @@ export class DanhMucThucUongComponent implements OnInit {
 
     if (!this.duLieuSua.tenDanhMuc.trim()) {
 
-      alert('Vui lòng nhập tên danh mục!');
-
+      this.toastService.warning(
+        'Vui lòng nhập tên danh mục!'
+      );
       return;
     }
 
@@ -173,7 +181,7 @@ export class DanhMucThucUongComponent implements OnInit {
 
         next: () => {
 
-          alert(
+          this.toastService.success(
             'Cập nhật danh mục thành công!'
           );
 
@@ -191,7 +199,8 @@ export class DanhMucThucUongComponent implements OnInit {
             error
           );
 
-          alert(
+          this.toastService.error(
+            error?.error?.message ||
             'Không thể cập nhật danh mục!'
           );
 

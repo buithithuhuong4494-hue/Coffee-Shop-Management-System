@@ -580,25 +580,102 @@ button {
     width: 100%;
     min-width: 0;
 
-    overflow-x: auto;
+    overflow: visible;
 
-    border:
-        1px solid #e3e8e3;
-
-    border-radius: 9px;
+    border: none;
+    border-radius: 0;
 }
 
 
 table {
     width: 100%;
-
-    min-width: 760px;
+    min-width: 0;
 
     border-collapse: collapse;
+
+    background: transparent;
+}
+
+.table-wrapper>table>thead {
+    display: none;
+}
+
+.table-wrapper>table>tbody {
+    display: grid;
+    gap: 12px;
+}
+
+.table-wrapper>table>tbody>tr {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    padding: 14px;
+
+    border: 1px solid #e3e8e3;
+    border-radius: 10px;
 
     background: #ffffff;
 }
 
+.table-wrapper>table>tbody>tr>td {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 8px 0;
+
+    border-bottom: 1px solid #edf0ed;
+
+    white-space: normal;
+}
+
+.table-wrapper>table>tbody>tr>td:last-child {
+    border-bottom: none;
+}
+
+.table-wrapper>table>tbody>tr>td::before {
+    flex-shrink: 0;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.table-wrapper>table>tbody>tr>td:nth-child(1)::before {
+    content: "ID";
+}
+
+.table-wrapper>table>tbody>tr>td:nth-child(2)::before {
+    display: none;
+}
+
+.table-wrapper>table>tbody>tr>td:nth-child(2) {
+    justify-content: flex-start;
+
+    padding-top: 2px;
+    padding-bottom: 12px;
+}
+
+.table-wrapper>table>tbody>tr>td:nth-child(3)::before {
+    content: "Ngày nhập";
+}
+
+.table-wrapper>table>tbody>tr>td:nth-child(4)::before {
+    content: "Tổng tiền";
+}
+
+.table-wrapper>table>tbody>tr>td:nth-child(5)::before {
+    content: "Ghi chú";
+}
+
+.table-wrapper>table>tbody>tr>td:nth-child(6)::before {
+    content: "Thao tác";
+}
 
 thead {
     background: #f6f8f6;
@@ -855,6 +932,61 @@ tbody tr:hover {
         padding: 14px;
 
         font-size: 12px;
+    }
+
+
+    .table-wrapper {
+        overflow-x: auto;
+
+        border: 1px solid #e3e8e3;
+        border-radius: 9px;
+    }
+
+
+    .table-wrapper>table {
+        min-width: 760px;
+
+        background: #ffffff;
+    }
+
+
+    .table-wrapper>table>thead {
+        display: table-header-group;
+    }
+
+
+    .table-wrapper>table>tbody {
+        display: table-row-group;
+    }
+
+
+    .table-wrapper>table>tbody>tr {
+        display: table-row;
+
+        padding: 0;
+
+        border: none;
+        border-radius: 0;
+
+        background: transparent;
+    }
+
+
+    .table-wrapper>table>tbody>tr>td {
+        display: table-cell;
+
+        width: auto;
+
+        padding: 14px;
+
+        border-bottom: 1px solid #edf0ed;
+
+        white-space: normal;
+    }
+
+
+    .table-wrapper>table>tbody>tr>td::before {
+        display: none;
     }
 
 }
@@ -1252,21 +1384,99 @@ tbody tr:hover {
 
 .detail-table-wrapper {
     width: 100%;
+    min-width: 0;
 
-    overflow-x: auto;
+    overflow: visible;
 
-    border: 1px solid #e3e8e3;
-    border-radius: 9px;
+    border: none;
+    border-radius: 0;
 }
 
 
 .detail-table {
     width: 100%;
-    min-width: 650px;
+    min-width: 0;
 
     border-collapse: collapse;
 }
 
+.detail-table thead {
+    display: none;
+}
+
+
+.detail-table tbody {
+    display: grid;
+    gap: 10px;
+}
+
+
+.detail-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    padding: 12px;
+
+    border: 1px solid #e3e8e3;
+    border-radius: 9px;
+
+    background: #fafcfa;
+}
+
+
+.detail-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 7px 0;
+
+    border-bottom: 1px solid #edf0ed;
+
+    white-space: normal;
+}
+
+
+.detail-table tbody td:last-child {
+    border-bottom: none;
+}
+
+
+.detail-table tbody td::before {
+    flex-shrink: 0;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+.detail-table tbody td:nth-child(1)::before {
+    content: "Nguyên liệu";
+}
+
+
+.detail-table tbody td:nth-child(2)::before {
+    content: "Đơn vị";
+}
+
+
+.detail-table tbody td:nth-child(3)::before {
+    content: "Số lượng";
+}
+
+
+.detail-table tbody td:nth-child(4)::before {
+    content: "Đơn giá";
+}
+
+
+.detail-table tbody td:nth-child(5)::before {
+    content: "Thành tiền";
+}
 
 .detail-table th {
     padding: 11px 13px;
@@ -1387,6 +1597,59 @@ tbody tr:hover {
 
     .detail-modal-header h2 {
         font-size: 22px;
+    }
+
+
+    .detail-table-wrapper {
+        overflow-x: auto;
+
+        border: 1px solid #e3e8e3;
+        border-radius: 9px;
+    }
+
+
+    .detail-table {
+        min-width: 650px;
+    }
+
+
+    .detail-table thead {
+        display: table-header-group;
+    }
+
+
+    .detail-table tbody {
+        display: table-row-group;
+    }
+
+
+    .detail-table tbody tr {
+        display: table-row;
+
+        padding: 0;
+
+        border: none;
+        border-radius: 0;
+
+        background: transparent;
+    }
+
+
+    .detail-table tbody td {
+        display: table-cell;
+
+        width: auto;
+
+        padding: 12px 13px;
+
+        border-bottom: 1px solid #edf0ed;
+
+        white-space: normal;
+    }
+
+
+    .detail-table tbody td::before {
+        display: none;
     }
 
 }

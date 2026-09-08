@@ -17,6 +17,7 @@ import {
   NhanVienUpdate
 } from '../../core/models/nhan-vien.model';
 
+import { ToastService } from '../../core/services/toast.service';
 
 @Component({
   selector: 'app-nhan-vien',
@@ -32,7 +33,12 @@ export class NhanVienComponent implements OnInit {
   danhSachNhanVien: NhanVien[] = [];
 
   tuKhoaTimKiem: string = '';
+  nhanVienDangMoId: number | null = null;
 
+  toggleChiTietNhanVien(id: number): void {
+    this.nhanVienDangMoId =
+      this.nhanVienDangMoId === id ? null : id;
+  }
 
   nhanVienMoi: NhanVienCreate = {
     hoTen: '',
@@ -61,8 +67,9 @@ export class NhanVienComponent implements OnInit {
 
   constructor(
     private nhanVienService: NhanVienService,
-    private cdr: ChangeDetectorRef
-  ) {}
+    private cdr: ChangeDetectorRef,
+    private toastService: ToastService
+  ) { }
 
 
   ngOnInit(): void {
@@ -100,17 +107,16 @@ export class NhanVienComponent implements OnInit {
 
     if (!this.nhanVienMoi.hoTen.trim()) {
 
-      alert(
+      this.toastService.warning(
         'Vui lòng nhập họ tên nhân viên!'
       );
-
       return;
     }
 
 
     if (!this.nhanVienMoi.ngaySinh) {
 
-      alert(
+      this.toastService.warning(
         'Vui lòng chọn ngày sinh!'
       );
 
@@ -120,7 +126,7 @@ export class NhanVienComponent implements OnInit {
 
     if (!this.nhanVienMoi.gioiTinh) {
 
-      alert(
+      this.toastService.warning(
         'Vui lòng chọn giới tính!'
       );
 
@@ -130,7 +136,7 @@ export class NhanVienComponent implements OnInit {
 
     if (!this.nhanVienMoi.chucVu) {
 
-      alert(
+      this.toastService.warning(
         'Vui lòng chọn chức vụ!'
       );
 
@@ -144,7 +150,7 @@ export class NhanVienComponent implements OnInit {
 
         next: () => {
 
-          alert(
+          this.toastService.success(
             'Thêm nhân viên thành công!'
           );
 
@@ -171,7 +177,7 @@ export class NhanVienComponent implements OnInit {
           );
 
 
-          alert(
+          this.toastService.error(
             error?.error?.message ||
             'Không thể thêm nhân viên!'
           );
@@ -218,7 +224,7 @@ export class NhanVienComponent implements OnInit {
 
     if (!this.duLieuSua.hoTen.trim()) {
 
-      alert(
+      this.toastService.warning(
         'Vui lòng nhập họ tên nhân viên!'
       );
 
@@ -228,7 +234,7 @@ export class NhanVienComponent implements OnInit {
 
     if (!this.duLieuSua.ngaySinh) {
 
-      alert(
+      this.toastService.warning(
         'Vui lòng chọn ngày sinh!'
       );
 
@@ -238,7 +244,7 @@ export class NhanVienComponent implements OnInit {
 
     if (!this.duLieuSua.gioiTinh) {
 
-      alert(
+      this.toastService.warning(
         'Vui lòng chọn giới tính!'
       );
 
@@ -248,7 +254,7 @@ export class NhanVienComponent implements OnInit {
 
     if (!this.duLieuSua.chucVu) {
 
-      alert(
+      this.toastService.warning(
         'Vui lòng chọn chức vụ!'
       );
 
@@ -265,7 +271,7 @@ export class NhanVienComponent implements OnInit {
 
         next: () => {
 
-          alert(
+          this.toastService.success(
             'Cập nhật nhân viên thành công!'
           );
 
@@ -284,7 +290,7 @@ export class NhanVienComponent implements OnInit {
           );
 
 
-          alert(
+          this.toastService.error(
             error?.error?.message ||
             'Không thể cập nhật nhân viên!'
           );
