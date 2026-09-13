@@ -14,6 +14,12 @@ export class NhanVienService {
 
     constructor(private http: HttpClient) { }
 
+    getDangLamViec() {
+        return this.http.get<any[]>(
+            `${this.apiUrl}/dang-lam-viec`
+        );
+    }
+
     getAll(): Observable<NhanVien[]> {
         return this.http.get<NhanVien[]>(this.apiUrl);
     }

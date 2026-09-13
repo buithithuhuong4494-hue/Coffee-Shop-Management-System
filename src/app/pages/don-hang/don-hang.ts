@@ -99,14 +99,14 @@ export class DonHangComponent implements OnInit {
   }
 
   loadNhanVien(): void {
-    this.nhanVienService.getAll().subscribe({
+    this.nhanVienService.getDangLamViec().subscribe({
       next: (data) => {
         this.danhSachNhanVien = data;
         this.cdr.detectChanges();
       },
       error: (error) => {
         console.error(
-          'Lỗi lấy danh sách nhân viên:',
+          'Lỗi lấy danh sách nhân viên đang làm việc:',
           error
         );
       }
@@ -175,9 +175,7 @@ export class DonHangComponent implements OnInit {
 
 
   get danhSachNhanVienDangLamViec(): NhanVien[] {
-    return this.danhSachNhanVien.filter(
-      nv => nv.trangThaiLamViec === true
-    );
+    return this.danhSachNhanVien;
   }
 
   get danhSachThucUongDangBan(): ThucUong[] {
