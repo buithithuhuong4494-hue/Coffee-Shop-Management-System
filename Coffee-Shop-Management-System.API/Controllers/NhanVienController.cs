@@ -9,7 +9,6 @@ namespace Coffee_Shop_Management_System.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "QuanLy")]
     public class NhanVienController : ControllerBase
     {
         private readonly AppDbContext _context;
@@ -19,13 +18,33 @@ namespace Coffee_Shop_Management_System.API.Controllers
             _context = context;
         }
 
+        [HttpGet("dang-lam-viec")]
+        [Authorize]
+        public async Task<IActionResult> GetNhanVienDangLamViec()
+        {
+            var danhSach = await _context.NhanViens
+                .Where(nv => nv.TrangThaiLamViec)
+                .Select(nv => new
+                {
+                    nv.Id,
+                    nv.MaNhanVien,
+                    nv.HoTen,
+                    nv.ChucVu
+                })
+                .ToListAsync();
+
+            return Ok(danhSach);
+        }
+
         [HttpGet]
+        [Authorize(Roles = "QuanLy")]
         public async Task<ActionResult<IEnumerable<NhanVien>>> GetDanhSachNhanVien()
         {
             return await _context.NhanViens.ToListAsync();
         }
 
         [HttpGet("{id}")]
+        [Authorize(Roles = "QuanLy")]
         public async Task<ActionResult<NhanVien>> GetNhanVien(int id)
         {
             var nhanVien = await _context.NhanViens.FindAsync(id);
@@ -39,6 +58,7 @@ namespace Coffee_Shop_Management_System.API.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "QuanLy")]
         public async Task<ActionResult<NhanVien>> ThemNhanVien(
             NhanVienCreateDto dto)
         {
@@ -68,6 +88,7 @@ namespace Coffee_Shop_Management_System.API.Controllers
             );
         }
         [HttpPut("{id}")]
+        [Authorize(Roles = "QuanLy")]
         public async Task<IActionResult> SuaNhanVien( int id, NhanVienUpdateDto dto)
         {
             var nhanVien = await _context.NhanViens.FindAsync(id);

@@ -35,8 +35,11 @@ builder.Services
             ValidAudience = jwtAudience,
 
             IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(jwtKey!)
-            )
+        Encoding.UTF8.GetBytes(jwtKey!)
+    ),
+
+            NameClaimType = System.Security.Claims.ClaimTypes.Name,
+            RoleClaimType = System.Security.Claims.ClaimTypes.Role
         };
     });
 
